@@ -7,6 +7,8 @@
   - Writing
   - Data-driven predictions
 - AI analyzes large volumes of data from sources like:
+  - Human-generated content 
+  - Monitoring tools
   - Sensors
   - System logs
 - AI assists in business operations through:
