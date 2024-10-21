@@ -1,3 +1,6 @@
+# What is AI?
+
+
 - **Artificial Intelligence (AI)** is a technology that simulates human-like intelligence.
 - It performs tasks such as:
   - Image recognition
