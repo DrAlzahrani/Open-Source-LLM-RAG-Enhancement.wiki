@@ -68,3 +68,77 @@
   - **Google's AlphaZero** mastered chess, shogi, and Go without human data, relying on self-play.
   - **2022**: **OpenAI’s ChatGPT** brought AI-based chatbots into the mainstream, renewing interest in AI’s conversational and task-solving capabilities.
 
+## What is artificial general intelligence?
+
+- **Definition**: 
+  - Artificial general intelligence (AGI) is a theoretical AI research field aimed at creating software with human-like intelligence that can self-teach and perform tasks it has not been explicitly trained for.
+  
+- **Current AI Limitations**:
+  - Current AI technologies operate within predetermined parameters, meaning they cannot handle tasks outside their training scope (e.g., image recognition models cannot build websites).
+  
+- **AGI Characteristics**:
+  - AGI systems would possess autonomous self-control, self-understanding, and the ability to learn new skills.
+  - AGI aims to solve complex problems in various contexts without manual intervention.
+
+## Difference between AI and AGI
+
+- **AI**:
+  - AI mimics human intelligence in specific tasks (e.g., summarizing documents) but is limited to its training.
+  
+- **AGI**:
+  - AGI can solve problems across different domains without manual intervention and is capable of self-teaching.
+  - AGI represents a complete form of artificial intelligence with generalized cognitive abilities.
+
+## Strong AI vs. Weak AI
+
+- **Strong AI (AGI)**:
+  - Capable of performing tasks at human cognitive levels, often depicted in science fiction as having human-like comprehension.
+  
+- **Weak AI (Narrow AI)**:
+  - Limited to specific tasks and unable to generalize knowledge across domains. 
+  - Even advanced generative AI is considered weak AI due to its inability to adapt to different tasks.
+
+## Theoretical approaches to AGI research
+
+- **Symbolic**:
+  - Represents human thoughts through logic networks, enabling higher-level interpretation but lacking in subtle cognitive abilities.
+
+- **Connectionist**:
+  - Focuses on replicating human brain structures with neural networks to demonstrate low-level cognitive capabilities.
+
+- **Universalists**:
+  - Address AGI complexities at the calculation level, formulating theoretical solutions for practical AGI systems.
+
+- **Whole Organism Architecture**:
+  - Integrates AI models with a physical representation of the human body, emphasizing learning through physical interactions.
+
+- **Hybrid**:
+  - Combines symbolic and sub-symbolic methods to achieve results beyond a single approach.
+
+## Technologies driving AGI research
+
+- **Deep Learning**:
+  - Involves training neural networks to understand complex relationships from raw data across various information types.
+
+- **Generative AI**:
+  - Produces unique content from learned knowledge, enabling responses that resemble human creations.
+
+- **Natural Language Processing (NLP)**:
+  - Allows systems to understand and generate human language through computational linguistics and machine learning.
+
+- **Computer Vision**:
+  - Enables systems to analyze visual data and comprehend spatial information, essential for applications like self-driving cars.
+
+- **Robotics**:
+  - Combines mechanical systems with AI to perform physical tasks and introduces sensory perception and physical manipulation capabilities.
+
+## Challenges in AGI research
+
+- **Making Connections**:
+  - Current AI models are domain-specific and cannot transfer knowledge across domains, unlike humans.
+
+- **Emotional Intelligence**:
+  - Existing models lack the ability to exhibit authentic creativity or emotional thinking, which are essential for AGI.
+
+- **Sensory Perception**:
+  - AGI requires systems to interact physically with their environment and perceive it similarly to humans, which current technologies cannot achieve.
