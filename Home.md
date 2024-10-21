@@ -1,1 +1,1 @@
-What is AI?
+**Artificial Intelligence (AI)** is a technology designed to simulate human-like intelligence, enabling it to perform tasks such as image recognition, writing, and data-driven predictions. AI analyzes large volumes of data from sources like sensors and system logs to assist in business operations, such as automating customer support, generating creative content, and offering analytical insights. The core goal of AI is to enhance software's intelligence for personalized user interactions and solving complex problems efficiently.
