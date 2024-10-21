@@ -142,3 +142,24 @@
 
 - **Sensory Perception**:
   - AGI requires systems to interact physically with their environment and perceive it similarly to humans, which current technologies cannot achieve.
+## How is AI used today?
+
+- **Content Recommendation**:
+  - AI analyzes viewing or listening habits on streaming platforms.
+  - Recommends tailored content based on past selections, trending items, and user similarities.
+
+- **Personalized Shopping Experiences**:
+  - Online retailers use AI to analyze browsing history and purchase patterns.
+  - Suggests items that match user interests, helping them find products quickly and discover new ones.
+
+- **Healthcare**:
+  - AI assists in diagnostics, treatment planning, and patient monitoring.
+  - Analyzes medical images for early disease detection (e.g., cancer) and integrates various data to customize treatment plans.
+
+- **Forecasting**:
+  - AI predicts future events or trends using historical data.
+  - Utilized in weather forecasting to help plan for storms and in inventory management for businesses to avoid shortages or surpluses.
+
+- **Traffic Management**:
+  - Analyzes real-time geospatial data to predict traffic patterns and optimize routes.
+  - Suggests alternative paths during congestion, improving travel efficiency and reducing environmental impact.
