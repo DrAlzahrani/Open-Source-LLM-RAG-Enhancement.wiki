@@ -75,20 +75,14 @@
 
 ---
 
-### Difference Between AI and AGI
-- **AI**:
-  - Mimics human intelligence in specific tasks.
-  
-- **AGI**:
-  - Capable of solving problems across different domains autonomously, with generalized cognitive abilities.
-
----
-
 ### Strong AI vs. Weak AI
 - **Strong AI (AGI)**:
   - Performs tasks at human cognitive levels.
+  - Capable of solving problems across different domains autonomously, with generalized cognitive abilities.
+
   
 - **Weak AI (Narrow AI)**:
+  - Mimics human intelligence in specific tasks.
   - Limited to specific tasks; cannot generalize knowledge across domains.
 
 ---
