@@ -2,22 +2,12 @@
 
 ### What is Artificial Intelligence (AI)?
 
+
 - **Definition**: Technology simulating human-like intelligence.
-- **Tasks**:
-  - Image recognition
-  - Writing
-  - Data-driven predictions
+- **Tasks**: Image recognition, writing, data-driven predictions.
+- **Data Sources**: Human content, monitoring tools, sensors, system logs.
+- **Core Goal**: Enhance intelligence for personalized interactions and efficient problem-solving.
 
-- **Data Sources**:
-  - Human-generated content
-  - Monitoring tools
-  - Sensors
-  - System logs
-
-- **Core Goal**:
-  - Enhance software’s intelligence for:
-    - Personalized user interactions
-    - Solving complex problems efficiently
 
 ---
 
