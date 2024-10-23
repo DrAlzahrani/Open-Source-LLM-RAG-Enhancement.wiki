@@ -257,3 +257,21 @@
   - Creates new content (images, videos, text, audio) from text prompts.
   - Combines deep learning and massive datasets for human-like creative outputs.
   - Applications: content creation, but raises concerns around bias and intellectual property.
+
+### Key Components of AI Application Architecture:
+
+- **Core Layers**: AI architecture is composed of three layers, all operating on IT infrastructure that provides the necessary compute and memory resources.
+
+#### 1. **Data Layer**:
+  - The foundational layer for AI applications.
+  - Focuses on preparing and organizing data for use in AI technologies like machine learning, NLP, and image recognition.
+
+#### 2. **Model Layer**:
+  - Uses foundation models and large language models (LLMs) for complex tasks.
+  - **Foundation Models**: Pre-trained deep learning models on generalized, unlabeled data that can handle diverse tasks with high accuracy.
+  - **Customization**: Organizations customize foundation models with internal data to suit specific applications.
+  - **Machine Learning Models**: Still used for many tasks where they may outperform foundation models, offering flexibility for AI developers.
+
+#### 3. **Application Layer**:
+  - The customer-facing layer where users interact with AI systems.
+  - Users can request AI to perform tasks, generate or provide information, or make data-driven decisions.
