@@ -1,6 +1,3 @@
----
-
-### What is Artificial Intelligence (AI)?
 - **Artificial Intelligence (AI)**: Technology simulating human-like intelligence, performing tasks like:
   - Image recognition
   - Writing
@@ -43,50 +40,25 @@
   - Applied in autonomous vehicles and other fields requiring multi-data analysis.
 
 ---
+
 ### History of AI
+- **1950s Origins**:
+  - Alan Turing’s 1950 paper introduced AI and the Turing Test.
+  - McCulloch and Pitts (1943) proposed artificial neurons, laying the foundation for neural networks.
 
-- **1943**:  
-  - Warren McCulloch and Walter Pitts proposed a model of artificial neurons, laying the foundation for neural networks.
+- **1940-1980**:
+  - Key developments included neural networks (SNARC, Perceptron) and early chatbots like ELIZA.
+  - 1969-1979: First AI winter due to neural network limitations and funding cuts.
 
-- **1950**:  
-  - Alan Turing published "Computing Machinery and Intelligence," introducing the concept of the Turing Test to assess machine intelligence.
+- **1980-2006**:
+  - 1980s: Expert systems emerged (e.g., MYCIN for medical decision-making).
+  - 1987-1997: Second AI winter due to economic factors.
+  - 1997-2006: Key advancements like IBM’s Deep Blue and progress in deep learning.
 
-- **1951-1969**:  
-  - Marvin Minsky and Dean Edmonds built the first neural net machine, SNARC.  
-  - Frank Rosenblatt developed the Perceptron, one of the earliest models of a neural network.  
-  - Joseph Weizenbaum created ELIZA, one of the first chatbots simulating a Rogerian psychotherapist.
-
-- **1969-1979**:  
-  - Marvin Minsky demonstrated the limitations of neural networks, leading to a decline in neural network research and the first "AI winter" due to funding cuts and hardware limitations.
-
----
-
-### 1980-2006
-
-- **1980s**:  
-  - Renewed interest in AI due to government funding focused on translation and transcription.  
-  - Expert systems, like MYCIN, simulated human decision-making processes in medicine.  
-  - David Rumelhart and John Hopfield published work on deep learning, showing computers could learn from experience.
-
-- **1987-1997**:  
-  - Second "AI winter" occurred due to socio-economic factors and the dot-com boom, fragmenting AI research into domain-specific problems.
-
-- **1997-2006**:  
-  - IBM's Deep Blue chess software defeated world chess champion Garry Kasparov.  
-  - Judea Pearl published research integrating probability and decision theory in AI.  
-  - Geoffrey Hinton and others popularized deep learning, leading to renewed interest in neural networks, though commercial interest remained limited.
-
----
-
-### 2007-Present
-
-- **2007-2018**:  
-  - Advancements in cloud computing made AI infrastructure more accessible, fueling innovations in machine learning.  
-  - AlexNet (CNN architecture) won the ImageNet competition, showcasing the power of deep learning in image recognition.  
-  - Google's AlphaZero mastered chess, shogi, and Go without human data, relying on self-play.
-
-- **2022**:  
-  - AI chatbots like OpenAI's ChatGPT, using natural language processing (NLP), became widely known for human-like conversations and task completion, renewing interest in AI development.
+- **2007-Present**:
+  - Cloud computing boosted AI development.
+  - AlexNet (2012) revolutionized image recognition.
+  - OpenAI’s ChatGPT (2022) popularized AI-based chatbots.
 
 ---
 
