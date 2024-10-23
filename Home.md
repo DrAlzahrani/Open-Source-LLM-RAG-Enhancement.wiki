@@ -43,8 +43,6 @@
   - Applied in autonomous vehicles and other fields requiring multi-data analysis.
 
 ---
-
-### History of AI
 ### History of AI
 
 - **1943**:  
@@ -89,7 +87,6 @@
 
 - **2022**:  
   - AI chatbots like OpenAI's ChatGPT, using natural language processing (NLP), became widely known for human-like conversations and task completion, renewing interest in AI development.
-
 
 ---
 
