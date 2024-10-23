@@ -230,3 +230,30 @@
   - A subset of machine learning that uses neural networks to process data at a deeper level.
   - Comprises millions of small mathematical operations to solve larger tasks.
   - Examples include classifying images by analyzing individual pixels and generating creative outputs like poems or images from text prompts.
+- **Core Principle**: AI converts various data types (text, images, videos, audio) into numerical representations and identifies patterns through mathematical calculations.
+- **Training**: AI systems are trained on large datasets to "learn" from existing data, similar to how humans learn from knowledge archives.
+
+### Technologies Enabling AI:
+- **Neural Networks**: 
+  - Core component of AI.
+  - Mimics the human brain's neurons to process and analyze information using mathematical calculations.
+  - Solves complex problems through interconnected artificial neurons (nodes).
+  
+- **Natural Language Processing (NLP)**:
+  - Allows AI to interpret and understand human language.
+  - Decodes text, grammar, and word combinations to process or generate text.
+  - Key applications: document summarization, chatbots, sentiment analysis.
+
+- **Computer Vision**:
+  - Uses deep learning to extract insights from images and videos.
+  - Applications: content monitoring, face recognition, self-driving cars.
+  
+- **Speech Recognition**:
+  - Uses deep learning to interpret speech and transcribe it into text.
+  - Detects meaning and sentiment in human speech.
+  - Common in virtual assistants and call center software.
+
+- **Generative AI**:
+  - Creates new content (images, videos, text, audio) from text prompts.
+  - Combines deep learning and massive datasets for human-like creative outputs.
+  - Applications: content creation, but raises concerns around bias and intellectual property.
