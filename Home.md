@@ -144,7 +144,7 @@
 - **Create New Customer Experiences**: Offers personalized, efficient, and secure experiences.
 
 ---
-
+![Artificial Intelligence, Machine Learning, and Deep Learning](https://d1.awsstatic.com/ai-ml-dl-difference.4bfc3a56f688f5a38dd0b390d85dc2f6099abdc1.png)
 ### Difference Between AI, ML, and DL
 - **Artificial Intelligence (AI)**: Umbrella term for techniques that simulate human behavior.
 - **Machine Learning (ML)**: Develops algorithms to analyze data and learn patterns.
