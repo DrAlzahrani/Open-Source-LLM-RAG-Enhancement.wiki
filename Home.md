@@ -45,12 +45,10 @@
 ---
 
 ### History of AI
-- **1950s Origins**:
-  - Alan Turing’s 1950 paper introduced AI and the Turing Test.
-  - McCulloch and Pitts (1943) proposed artificial neurons, laying the foundation for neural networks.
-
 - **1940-1980**:
-  - Key developments included neural networks (SNARC, Perceptron) and early chatbots like ELIZA.
+  - McCulloch and Pitts (1943) proposed artificial neurons, laying the foundation for neural networks.
+  - Alan Turing’s 1950 paper introduced AI and the Turing Test.
+  - 1951-1969:Key developments included neural networks (SNARC, Perceptron) and early chatbots like ELIZA.
   - 1969-1979: First AI winter due to neural network limitations and funding cuts.
 
 - **1980-2006**:
