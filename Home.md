@@ -212,7 +212,9 @@
 - **Create New Customer Experiences**:
   - AI delivers customized experiences with increased security and speed.
   - Example: Lonely Planet utilized AI to generate curated travel itineraries, reducing costs by 80% while enhancing customer service.
-## Difference Between Machine Learning, Deep Learning, and Artificial Intelligence
+
+![Artificial Intelligence, Machine Learning, and Deep Learning](https://d1.awsstatic.com/ai-ml-dl-difference.4bfc3a56f688f5a38dd0b390d85dc2f6099abdc1.png)
+## Difference Between Artificial Intelligence, Machine Learning, and Deep Learning 
 
 - **Artificial Intelligence (AI)**:
   - Umbrella term for techniques aimed at making machines more human-like.
