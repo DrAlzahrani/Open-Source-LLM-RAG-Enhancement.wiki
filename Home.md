@@ -212,3 +212,19 @@
 - **Create New Customer Experiences**:
   - AI delivers customized experiences with increased security and speed.
   - Example: Lonely Planet utilized AI to generate curated travel itineraries, reducing costs by 80% while enhancing customer service.
+## Difference Between Machine Learning, Deep Learning, and Artificial Intelligence
+
+- **Artificial Intelligence (AI)**:
+  - Umbrella term for techniques aimed at making machines more human-like.
+  - Includes applications like self-driving cars, robotic vacuum cleaners, and smart assistants.
+  - Not all AI involves machine learning or deep learning; for example, generative AI (a form of deep learning) showcases human-like creativity.
+
+- **Machine Learning (ML)**:
+  - A branch of AI focused on developing algorithms and models to analyze data.
+  - ML algorithms process historical data to identify patterns and correlations.
+  - Can be used independently or in conjunction with other AI techniques.
+
+- **Deep Learning (DL)**:
+  - A subset of machine learning that uses neural networks to process data at a deeper level.
+  - Comprises millions of small mathematical operations to solve larger tasks.
+  - Examples include classifying images by analyzing individual pixels and generating creative outputs like poems or images from text prompts.
