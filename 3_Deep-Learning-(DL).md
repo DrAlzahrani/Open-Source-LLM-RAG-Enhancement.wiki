@@ -30,7 +30,7 @@
 
 ### Deep Learning in Machine Learning Context
 - **Subset of Machine Learning**: Improves traditional machine learning techniques.
-- **Supervised Learning**: Requires large labeled datasets for training and accuracy improvement.
+- **Supervised Learning**: ML requires large labeled datasets for training and accuracy improvement.
 
 ### Benefits of Deep Learning Over Machine Learning
 - **Unstructured Data Processing**: Efficiently processes text, images, and audio without manual feature extraction.
