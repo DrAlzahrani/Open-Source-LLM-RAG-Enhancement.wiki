@@ -4,18 +4,20 @@
 
 ### Evolution of Generative AI
 - **Early Models**: Initially used for statistical analysis.
-- **VAEs (2013)**: First deep generative models capable of creating realistic images and speech.
+- **VAEs (Variational Autoencoders) (2013)**: First deep generative models capable of creating realistic images and speech.
 - **Transformers (2017)**: Introduced attention mechanisms for more efficient language tasks like translation and text generation.
-
-### Generative AI Models
-- **VAEs (Variational Autoencoders)**: Generate data variations using latent space.
-- **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
-- **Diffusion Models**: Add and then remove controlled noise to generate coherent data.
-- **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
 
 ### Latent Space in Generative AI
 - **Definition**: A lower-dimensional representation of data capturing key features. 
 - **Example**: In facial recognition, latent space encodes features like eye shape or nose size to generate new variations.
+
+
+### Generative AI Models
+- **VAEs **: Generate data variations using latent space.
+- **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
+- **Diffusion Models**: Add and then remove controlled noise to generate coherent data.
+- **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
+
 
 ### Importance of Generative AI
 - **AI Applications**: Powers self-driving cars, digital assistants, virtual reality, and more.
