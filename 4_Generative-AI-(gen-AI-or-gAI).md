@@ -19,10 +19,6 @@
 - **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
 
 
-### Importance of Generative AI
-- **AI Applications**: Powers self-driving cars, digital assistants, virtual reality, and more.
-- **Business Utility**: Helps businesses analyze data, personalize products, and make predictions.
-
 ### Key Components of Generative AI
 - **Foundation Models (FMs)**: Pre-trained models handling diverse tasks.
 - **Large Language Models (LLMs)**: Specialized FMs (e.g., GPT) for text generation, summarization, and conversation.
