@@ -14,7 +14,7 @@
 
 ### Generative AI Models
 - **VAEs**: Generate data variations using latent space.
-  - **Example**:    - **Example**: [VAE Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/02/22/clipseg_architecture-1.png).
+  - **Example**:[VAE Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/02/22/clipseg_architecture-1.png).
 
  ![VAE Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/02/22/clipseg_architecture-1.png)
 - **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
