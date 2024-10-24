@@ -27,7 +27,6 @@
 
 - **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
   - **Example**:   [Transformer Image Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png).
-
 ![Transformer Image Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png)
 
 ### Key Components of Generative AI
