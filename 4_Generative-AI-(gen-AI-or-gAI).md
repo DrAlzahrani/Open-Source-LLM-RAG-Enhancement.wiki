@@ -16,7 +16,8 @@
 - **VAEs**: Generate data variations using latent space.
 - **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
 - **Diffusion Models**: Add and then remove controlled noise to generate coherent data.
-  - **Example**: [Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg).
+  - **Example**:   ![Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg)
+
 
 - **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
 
