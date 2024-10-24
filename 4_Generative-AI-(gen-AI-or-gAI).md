@@ -37,9 +37,9 @@
 - **Generative Modeling**: Predicts features based on a label, learning relationships to generate new data.
 
 ### Types of Generative AI Models
-- **Diffusion Models**: Gradually add and remove noise to create realistic data.
-- **GANs**: Generator creates data, discriminator distinguishes real from fake, improving both models.
 - **VAEs**: Encode data into latent space and reconstruct it to resemble the original.
+- **GANs**: Generator creates data, discriminator distinguishes real from fake, improving both models.
+- **Diffusion Models**: Gradually add and remove noise to create realistic data.
 - **Transformer-Based Models**: Use self-attention to enhance text processing.
 
 ### Challenges of Generative AI
