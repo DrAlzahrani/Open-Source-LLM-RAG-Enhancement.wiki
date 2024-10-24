@@ -7,7 +7,7 @@
 
 ### Evolution of Foundation Models
 - **BERT (2018)**: One of the first bidirectional foundation models, trained on 340 million parameters.
-- **GPT-4 (2023)**: Built on 170 trillion parameters, showcasing the exponential growth in complexity and size.
+- **GPT-4 (2023)**: Built on 2 trillion parameters, showcasing the exponential growth in complexity and size.
 - **Advancements**: Computational power required for training these models doubles every few months, with FMs now supporting a range of tasks across multiple domains.
 
 ### Importance of Foundation Models
