@@ -19,8 +19,8 @@
  ![VAE Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/02/22/clipseg_architecture-1.png)
 - **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
   - **Example**:   [GAN Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2021/11/11/ML-6149-image025.jpg).
-
 ![GAN Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2021/11/11/ML-6149-image025.jpg)
+
 - **Diffusion Models**: Add and then remove controlled noise to generate coherent data.
   - **Example**:   [Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg).
 ![Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg)
