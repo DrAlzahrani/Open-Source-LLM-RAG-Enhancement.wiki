@@ -13,8 +13,7 @@
 
 
 ### Generative AI Models
-- **VAEs **: Generate data variations using latent space.
-- **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
+- **VAEs**: Generate data variations using latent space.
 - **Generative Adversarial Networks (GANs)**: Two networks (generator and discriminator) work together to generate realistic data.
 - **Diffusion Models**: Add and then remove controlled noise to generate coherent data.
 - **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
