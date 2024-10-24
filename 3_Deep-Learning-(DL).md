@@ -22,12 +22,6 @@
 - **Natural Language Processing (NLP)**: Understands and processes text data (e.g., virtual agents, document summarization).
 - **Recommendation Engines**: Provides personalized content (e.g., Netflix recommendations).
 
-### How Does Deep Learning Work?
-- **Neural Networks**: Modeled after the human brain, consisting of layers of artificial neurons (nodes).
-  - **Input Layer**: Receives data for processing.
-  - **Hidden Layer**: Extracts features and patterns from data.
-  - **Output Layer**: Provides the final prediction or result.
-
 ### Deep Learning in Machine Learning Context
 - **Subset of Machine Learning**: Improves traditional machine learning techniques.
 - **Supervised Learning**: ML requires large labeled datasets for training and accuracy improvement.
@@ -41,3 +35,9 @@
 ### Challenges of Deep Learning
 - **Large Data Requirements**: Needs high-quality, large-scale datasets for accurate results.
 - **Processing Power**: Requires significant computational resources to function efficiently.
+
+### How Does Deep Learning Work?
+- **Neural Networks**: Modeled after the human brain, consisting of layers of artificial neurons (nodes).
+  - **Input Layer**: Receives data for processing.
+  - **Hidden Layer**: Extracts features and patterns from data.
+  - **Output Layer**: Provides the final prediction or result.
