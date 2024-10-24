@@ -25,8 +25,9 @@
   - **Example**:   [Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg).
 ![Stable Diffusion Image Example](https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2023/05/24/stable-diffusion-1.jpg)
 
-  - **Example**:   [Transformer Image Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png).
 - **Transformer-Based Models**: Use self-attention for tasks like text summarization and comprehension.
+  - **Example**:   [Transformer Image Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png).
+
 ![Transformer Image Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png)
 
 ### Key Components of Generative AI
