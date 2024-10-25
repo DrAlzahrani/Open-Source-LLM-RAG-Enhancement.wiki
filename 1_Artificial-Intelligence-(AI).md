@@ -19,7 +19,7 @@
 - **Generative AI**: Produces new content such as text, images, or music from input prompts.
 
 ## Artificial Intelligence, Machine Learning, and Deep Learning
-<img src="https://d1.awsstatic.com/ai-ml-dl-difference.4bfc3a56f688f5a38dd0b390d85dc2f6099abdc1.png" alt="AI vs ML vs DL" title="AI vs ML vs DL" width="700">
+<img src="https://d1.awsstatic.com/ai-ml-dl-difference.4bfc3a56f688f5a38dd0b390d85dc2f6099abdc1.png" alt="AI vs ML vs DL" title="AI vs ML vs DL" width="400">
 
 ### Difference Between AI, ML, and DL
 - **Artificial Intelligence (AI)**: Encompasses all technologies that simulate human-like intelligence.
