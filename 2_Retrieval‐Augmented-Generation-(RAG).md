@@ -22,7 +22,7 @@
 - **Greater Developer Control**: Allows developers to adjust data sources, ensure contextual accuracy, and restrict access to sensitive information.
 
 ## How Does Retrieval-Augmented Generation Work?
-<img src="https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg" alt="RAG" title="RAG" width="900">
+<img src="https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg" alt="RAG" title="RAG" width="700">
 
 
 1. **Create External Data**:
