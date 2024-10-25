@@ -1,4 +1,6 @@
-<img src="[images/logo.png](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg)" alt="RAG" title="RAG" width="200">
+![RAG](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png "GitHub Logo")
+
+<img src="[[images/logo.png]()](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg)" alt="RAG" title="RAG" width="200">
 
 # Introduction to Retrieval-Augmented Generation (RAG)
 
