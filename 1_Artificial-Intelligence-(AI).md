@@ -34,7 +34,7 @@
 - **Applications**: Fraud detection in finance, recommendation engines, medical diagnosis assistance.
 
 ### What is Deep Learning (DL)?
-<img src="https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg" alt="Neural network" title="Neural network" width="700">
+<img src="https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2017/10/06/intro-gluon-1.gif" alt="Neural network" title="Neural network" width="700">
 
 - **Definition**: DL is a method of ML that uses neural networks with many layers, enabling it to understand and analyze complex, unstructured data (e.g., images, text).
 - **Common Applications**: Self-driving vehicles, digital assistants, fraud detection, and facial recognition.
