@@ -1,4 +1,3 @@
-![RAG](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg "RAG")
 
 
 # Introduction to Retrieval-Augmented Generation (RAG)
@@ -21,6 +20,7 @@
 - **Current Information**: Connects LLMs to live or frequently updated data, ensuring responses reflect the latest information.
 - **Enhanced User Trust**: Enables source attribution, allowing users to verify information and increasing transparency.
 - **Greater Developer Control**: Allows developers to adjust data sources, ensure contextual accuracy, and restrict access to sensitive information.
+![RAG](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg "RAG")
 
 ## How Does Retrieval-Augmented Generation Work?
 1. **Create External Data**:
