@@ -131,3 +131,42 @@
 - **Bidirectional and Autoregressive Transformers (BART)**: Combines bidirectional encoding with autoregressive decoding for complex tasks.
 - **Multimodal Transformers**: Handle multiple data types, enabling cross-modal understanding (e.g., text and images for visual Q&A).
 - **Vision Transformers (ViT)**: Adapt transformers for image classification by treating images as sequences of patches.
+
+### What is GPT?
+- **Definition**: Generative Pre-trained Transformers (GPT) are neural network models using the transformer architecture, enabling generative AI applications such as ChatGPT.
+- **Capabilities**: GPT models can generate human-like text and content (text, images, music), respond conversationally, and power applications across industries.
+- **Applications**: Used for Q&A bots, text summarization, content generation, and search enhancement.
+
+### Why is GPT Important?
+- **Advancement in AI**: GPT models represent a major breakthrough, enabling automation and enhancing a wide range of tasks.
+- **Broad Application Range**: They support tasks from language translation and document summarization to coding, website creation, and visual design.
+- **Productivity Boost**: GPT models can perform tasks in seconds, drastically reducing time for content creation, research, and problem-solving.
+- **AGI Potential**: These models drive AI research toward artificial general intelligence, promising significant productivity and innovation gains.
+
+### What are the Use Cases of GPT?
+- **Social Media Content Creation**: Assists in creating content like scripts, memes, and marketing copy for campaigns.
+- **Text Style Conversion**: Generates text in various tones (e.g., professional, casual) and helps professionals reformat documents.
+- **Coding Assistance**: Can write and explain code, aiding both learners and experienced developers.
+- **Data Analysis**: Compiles and processes large datasets, displaying results in tables, charts, or reports.
+- **Educational Content Creation**: Generates learning materials like quizzes and tutorials and evaluates answers.
+- **Interactive Voice Assistants**: Powers conversational AI in chatbots that can engage users verbally.
+
+### How Does GPT Work?
+- **Transformer-Based Architecture**: GPT models are neural network-based language prediction models using the transformer architecture.
+- **Language Prediction**: They analyze prompts and predict the most appropriate response based on trained language understanding.
+- **Training with Large Datasets**: GPT models are trained on massive datasets with hundreds of billions of parameters, enabling them to generate contextually accurate and coherent text.
+- **Self-Attention Mechanism**: The transformer’s self-attention mechanism allows GPT models to focus on different parts of input text, capturing context more effectively than previous models.
+- **Modules**:
+  - **Encoder**: Processes input text into embeddings, representing contextual information, and assigns weights to indicate word relevance.
+  - **Decoder**: Uses these embeddings to predict the output, with self-attention mechanisms for accuracy and relevance in responses.
+
+### How Was GPT-3 Trained?
+- **Parameter Scale**: Trained with over 175 billion parameters on 45 terabytes of data from sources like web texts, books, and Wikipedia.
+- **Semi-Supervised Training**: Initially trained on unlabeled data, followed by fine-tuning with human feedback (reinforcement learning with human feedback, or RLHF).
+- **Customizability**: GPT models can be used directly or fine-tuned with a few examples for specific tasks.
+
+### Examples of Applications Using GPT
+- **Customer Feedback Analysis**: Summarizes customer sentiment from surveys, reviews, and chats.
+- **Virtual Characters in VR**: Enables natural conversation between virtual characters and human players.
+- **Enhanced Search for Help Desks**: Allows personnel to query knowledge bases conversationally for relevant information retrieval.
+
