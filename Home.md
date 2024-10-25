@@ -53,6 +53,7 @@
 - **Transformers**: Process data sequences efficiently, enabling text and image generation, translation, and summarization.
 
 ## Transformers: A Breakthrough in AI
+![Transformer Example](https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png)
 
 ### What are Transformers?
 - **Definition**: A neural network architecture designed for sequence-to-sequence tasks, transforming input sequences (like text) into meaningful outputs.
