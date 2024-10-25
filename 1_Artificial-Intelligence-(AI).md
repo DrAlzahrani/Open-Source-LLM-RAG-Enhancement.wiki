@@ -65,7 +65,7 @@
 - **Applications**: Used in translation, speech recognition, protein structure analysis, and other fields.
 
 ### Transformer Components
-<img src="https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png" alt="Neural network" title="Neural network" width="700">
+<img src="https://d1.awsstatic.com/GENAI-1.151ded5440b4c997bac0642ec669a00acff2cca1.png" alt="Neural network" title="Neural network" width="400">
 
 - **Input Embeddings**: Convert text into vector representations that the model can understand.
 - **Positional Encoding**: Maintains the order of tokens to capture sequential information.
