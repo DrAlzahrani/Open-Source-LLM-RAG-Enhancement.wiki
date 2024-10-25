@@ -23,6 +23,8 @@
 
 ## How Does Retrieval-Augmented Generation Work?
 ![RAG](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg "RAG")
+<img src="https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg" alt="My Logo" title="Logo Image" width="200">
+
 
 1. **Create External Data**:
    - **Data Sources**: Information is gathered from APIs, databases, or document repositories.
