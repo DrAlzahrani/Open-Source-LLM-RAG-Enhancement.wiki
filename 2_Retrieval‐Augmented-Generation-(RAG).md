@@ -1,3 +1,5 @@
+<img src="[images/logo.png](https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/jumpstart/jumpstart-fm-rag.jpg)" alt="RAG" title="RAG" width="200">
+
 # Introduction to Retrieval-Augmented Generation (RAG)
 
 ## What is Retrieval-Augmented Generation (RAG)?
