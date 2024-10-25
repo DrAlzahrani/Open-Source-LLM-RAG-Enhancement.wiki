@@ -21,6 +21,8 @@
 ## Artificial Intelligence, Machine Learning, and Deep Learning
 
 ### Difference Between AI, ML, and DL
+
+![Difference Between AI, ML, and DL Image Example](https://d1.awsstatic.com/ai-ml-dl-difference.4bfc3a56f688f5a38dd0b390d85dc2f6099abdc1.png)
 - **Artificial Intelligence (AI)**: Encompasses all technologies that simulate human-like intelligence.
 - **Machine Learning (ML)**: A subset of AI focusing on algorithms that learn from data to make predictions or decisions.
 - **Deep Learning (DL)**: A further subset of ML that uses neural networks with multiple layers (deep networks) to analyze complex patterns in data.
