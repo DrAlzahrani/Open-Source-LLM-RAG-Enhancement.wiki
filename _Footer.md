@@ -1,4 +1,7 @@
-*Source: aws.amazon.com*
+*Sources: 
+aws.amazon.com
+ibm.com
+*
 
 
 
