@@ -1,15 +1,11 @@
 # Main Sections
+- [Home](./Home)
 - [Concepts](./Concepts)
-- [AI](./1.-AI)
-- [LLM](./2.-LLM)
-- [RAG](./3.-RAG)
-- [LangChain](./4.-LangChain)
-- [Milvus](./5.-Milvus)
 
-- [Concepts](./Labs)
-- [AI](./1.-Lab1)
-- [LLM](./2.-Lab2)
-- [RAG](./3.-Lab3)
-- [LangChain](./4.-Lab4)
-- [Milvus](./5.-Lab5)
+  - [AI](./AI)
+  - [LLM](./LLM)
+  - [RAG](./RAG)
+  - [LangChain](./LangChain)
+  - [Milvus](./Milvus)
+
 - [Other Section](./OtherSection)
