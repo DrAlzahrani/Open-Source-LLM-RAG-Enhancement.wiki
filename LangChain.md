@@ -44,3 +44,8 @@
 - **Virtual Agents**: Automate workflows with robotic process automation (RPA) using LangChain’s agent modules.
 
 LangChain simplifies LLM integration and application building, offering a flexible, scalable approach to developing powerful, LLM-driven solutions.
+
+---
+###
+*Source: aws.com*
+*Source: ibm.com*
