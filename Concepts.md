@@ -1,4 +1,4 @@
-- [AI](./AI)
+- [AI](./1.-AI)
 - [LLM](./LLM)
 - [RAG](./RAG)
 - [LangChain](./LangChain)
