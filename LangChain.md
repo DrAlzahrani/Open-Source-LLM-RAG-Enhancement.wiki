@@ -1,4 +1,5 @@
 # Introduction to LangChain
+<img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/rag-idp-workflow.png" alt="RAG" title="RAG" width="700">
 
 ## What is LangChain?
 - **Definition**: LangChain is an open-source orchestration framework for building applications that use large language models (LLMs).
