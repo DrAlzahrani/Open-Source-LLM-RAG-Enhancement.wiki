@@ -47,5 +47,4 @@ LangChain simplifies LLM integration and application building, offering a flexib
 
 ---
 ###
-*Source: aws.com*
-*Source: ibm.com*
+*Sources: aws.com and ibm.com*
