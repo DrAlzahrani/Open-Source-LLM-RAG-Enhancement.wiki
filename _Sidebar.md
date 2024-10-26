@@ -1,8 +1,8 @@
 - [Concepts](./Concepts)
   - [AI](./1.-AI)
-  - [LLM](./2.-AI)
-  - [RAG](./3.-AI)
-  - [LangChain](./4.-AI)
-  - [Milvus](./5.-AI)
+  - [LLM](./2.-LLM)
+  - [RAG](./3.-RAG)
+  - [LangChain](./4.-LangChain)
+  - [Milvus](./5.-Milvus)
 
 - [Other Section](./OtherSection)
