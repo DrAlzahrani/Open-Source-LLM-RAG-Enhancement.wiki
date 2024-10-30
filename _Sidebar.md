@@ -4,7 +4,7 @@
   - [RAG](./3.-RAG)
   - [LangChain](./4.-LangChain)
   - [Milvus](./5.-Milvus)
- - [Mistral](./5.-Mistral)
+ - [Mistral](./6.-Mistral)
 - [Labs](./Labs)
   - [Lab1](./1.-Lab1)
   - [Lab2](./2.-Lab2)
