@@ -1,53 +1,55 @@
 # What is Mistral LLM?
 
-- **Definition**: Mistral LLMs are advanced, open-source AI language models created by Mistral AI, a French company founded in 2023.
-- **Purpose**: These models are designed for flexibility and wide use, supporting applications like text generation, translation, code completion, and reasoning.
-- **Uniqueness**: Mistral is committed to open-source, giving users more control and customization options compared to other AI providers.
+## Overview
 
-## Key Features of Mistral LLM Architecture
+- **Definition**: Mistral LLMs are advanced, open-source AI language models developed by Mistral AI, a French company founded in 2023.
+- **Purpose**: Designed for flexibility and wide-ranging applications, Mistral LLMs are ideal for tasks like text generation, translation, code completion, and reasoning.
+- **Uniqueness**: Mistral is committed to open-source, providing users with greater control and customization compared to other AI providers.
 
-- **Transformer-Based**: Uses transformer technology optimized for handling long text sequences.
-- **Sliding Window Attention (SWA)**: Manages memory by limiting how far back tokens can reference, enabling efficient handling of long text.
-- **Rolling Buffer Cache**: Keeps recent data in a fixed-size cache, reducing memory load on lengthy texts.
-- **Pre-Fill and Chunking**: Breaks down long prompts into chunks and pre-fills predictions for faster, more accurate responses.
+# Key Features of Mistral LLM Architecture
 
-## Model Types and Options
+- **Transformer-Based**: Mistral models use transformer technology, optimized for handling long text sequences efficiently.
+- **Sliding Window Attention (SWA)**: This feature manages memory by limiting how far back tokens can reference, allowing for efficient processing of lengthy text.
+- **Rolling Buffer Cache**: Stores recent data in a fixed-size cache, reducing memory load when processing large text sequences.
+- **Pre-Fill and Chunking**: Splits long prompts into chunks and pre-fills predictions, resulting in faster and more accurate responses.
 
-- **Open-Weight Models**: Free for research and customization (e.g., Mistral 7B, Mixtral 8x7B).
-- **Optimized Commercial Models**: Smaller, efficient models designed for specific tasks, making them easier to deploy on different platforms.
+# Model Types and Options
 
-## Getting Started with Mistral LLM
+- **Open-Weight Models**: Free models available for research and customization, like Mistral 7B and Mixtral 8x7B.
+- **Optimized Commercial Models**: Smaller, high-performance models tailored for specific tasks, designed for easier deployment on various platforms.
 
-1. **Create an Account**: Sign up on Mistral’s website or use platforms like Kaggle or SageMaker.
-2. **Select a Model**: Pick a model that suits your project needs (e.g., text generation, code completion).
-3. **API Access**: Use an API key to connect with Mistral models.
-4. **Optional Fine-Tuning**: Fine-tune the model with custom data for specific tasks.
+# Getting Started with Mistral LLM
 
-## Mistral LLM Applications
+1. **Create an Account**: Register on the Mistral website or use integrated platforms like Kaggle or SageMaker.
+2. **Select a Model**: Choose a model that suits your project needs, such as text generation or code completion.
+3. **API Access**: Use an API key to connect with and interact with Mistral models.
+4. **Optional Fine-Tuning**: Customize the model with your data for specific tasks by fine-tuning it with additional datasets.
 
-- **Text Generation**: Create natural text for virtual assistants, customer service, or storytelling.
-- **Code Generation**: Codestral, a Mistral feature, generates code in 80+ languages for tasks like auto-completion.
-- **Embeddings**: Turns text into numerical formats for document clustering, sentiment analysis, and more.
-- **Function Calling**: Connects Mistral to external tools (e.g., payment status, weather updates).
-- **JSON Mode**: Outputs data in JSON format for easy application integration.
-- **Guardrailing**: Built-in safety features to control responses for public use.
+# Mistral LLM Applications
 
-## Mistral vs. Other LLMs
+- **Text Generation**: Create natural, context-aware text for virtual assistants, customer support, or storytelling.
+- **Code Generation**: Codestral, a Mistral feature, generates code across 80+ programming languages, assisting with code auto-completion.
+- **Embeddings**: Converts text into numerical formats, enabling document clustering, sentiment analysis, and more.
+- **Function Calling**: Connects Mistral models to external tools, like APIs for payment status or weather updates.
+- **JSON Mode**: Outputs data in JSON format for easy integration into applications.
+- **Guardrailing**: Includes built-in safety features for controlled responses in public-facing applications.
 
-- **Efficiency**: Mistral 7B performs well in tasks like coding, math, and reasoning, even on standard hardware.
-- **Open-Source Advantage**: Mistral’s open-source approach offers more customization and transparency.
+# Mistral vs. Other LLMs
 
-## Mistral LLM Pricing
+- **Efficiency**: Mistral 7B, with 7.3 billion parameters, performs well in tasks like coding, math, and reasoning, even on standard hardware.
+- **Open-Source Advantage**: Mistral’s open-source model offers more transparency and customization options compared to proprietary alternatives.
 
-- **Open-Source Models**: $0.25 to $2 per million tokens.
-- **Optimized Models**: $1 to $4 per million tokens for enhanced performance.
-- **Embeddings**: $0.10 per million tokens.
-- **Fine-Tuning**: One-time cost based on dataset size, storage, and usage.
+# Mistral LLM Pricing
 
-## How to Use Mistral LLM
+- **Open-Source Models**: Priced between $0.25 and $2 per million tokens, depending on usage.
+- **Optimized Models**: Cost $1 to $4 per million tokens for enhanced performance.
+- **Embeddings**: Available at $0.10 per million tokens.
+- **Fine-Tuning**: One-time cost based on dataset size, storage, and inference usage.
 
-- **Text Generation**: Use Mistral for creating summaries, chatbots, and more.
-- **Code Generation**: Codestral helps with code completion across multiple languages.
-- **Embeddings for Clustering**: Analyze and group text data by similarities.
-- **Function Calling**: Link Mistral to external APIs for specific needs (e.g., financial, weather).
-- **JSON Mode**: Easily integrate Mistral outputs into applications, making data handling simple.
+# How to Use Mistral LLM
+
+- **Text Generation**: Use Mistral for creating summaries, chatbots, and other text-based applications.
+- **Code Generation**: Codestral assists with code auto-completion across multiple languages.
+- **Embeddings for Clustering**: Group and analyze text data based on similarities for clustering or classification tasks.
+- **Function Calling**: Link Mistral to external APIs for specialized tasks, such as retrieving financial or weather information.
+- **JSON Mode for Integration**: Outputs data in JSON format, making it easy to integrate Mistral’s responses into various applications.
