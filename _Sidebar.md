@@ -5,6 +5,8 @@
   - [LangChain](./4.-LangChain)
   - [Milvus](./5.-Milvus)
   - [Mistral](./6.-Mistral)
+  - [Faiss](./7.-Faiss)
+
 - [Labs](./Labs)
   - [Lab1](./1.-Lab1)
   - [Lab2](./2.-Lab2)
