@@ -1,7 +1,5 @@
 # Introduction to Key AI Concepts and Retrieval-Augmented Generation (RAG)
 
-# AI Concepts and Tools: A Beginner's Guide
-
 ## Introduction to AI
 **What is Artificial Intelligence (AI)?**
 - **Definition**: AI enables machines to perform tasks that typically require human intelligence, such as understanding language, recognizing images, and making decisions.
