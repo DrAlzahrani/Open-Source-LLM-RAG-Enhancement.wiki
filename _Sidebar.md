@@ -1,5 +1,5 @@
 [Home](Home)
 
 ### Sections
-- [Background](Background)
+- [Background](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/wiki)
 - [Lab](Lab)
