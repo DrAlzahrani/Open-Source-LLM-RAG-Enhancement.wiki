@@ -23,7 +23,7 @@ Welcome! This guide explains how to improve **Large Language Models (LLMs)** sys
 
 ## What are Large Language Models (LLMs)?
 
-- **Definition:** LLMs are a specific type of model trained to work with text. They can understand and generate language in a way that feels natural.
+- **Definition:** LLMs are a specific type of AI model trained to work with text. They can understand and generate language in a way that feels natural.
 - **Examples of LLMs:**
   - ChatGPT, GPT-4, and Claude are widely used LLMs.
   - Open-source models like Llama or Mistral are alternatives that can be customized.
