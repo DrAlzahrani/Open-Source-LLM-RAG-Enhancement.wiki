@@ -111,7 +111,7 @@ Answer user questions about a company’s latest software features using both pr
    - The LLM reads the user’s question and the retrieved documents.
    - It combines its built-in understanding of the product with the new information to generate an answer.
 4. **Output:** The system provides an answer like:  
-   “Version 3.0 includes enhanced security features, improved performance, and a new user interface. See the [release notes](link) for more details.”
+   “Version 3.0 includes enhanced security features, improved performance, and a new user interface.”
 
 ---
 
