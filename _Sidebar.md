@@ -1,15 +1,3 @@
 - [Concepts](./Concepts)
-  - [AI](./1.-AI)
-  - [LLM](./2.-LLM)
-  - [RAG](./3.-RAG)
-  - [LangChain](./4.-LangChain)
-  - [Milvus](./5.-Milvus)
-  - [Mistral](./6.-Mistral)
-  - [Faiss](./7.-Faiss)
-
 - [Labs](./Labs)
-  - [Lab1: Building Development Environment](./1.-Building-Development-Environment)
-  - [Lab2](./2.-Lab2)
-  - [Lab3](./3.-Lab3)
-  - [Lab4](./4.-Lab4)
-  - [Lab5](./5.-Lab5)
+
