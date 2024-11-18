@@ -1,3 +1,0 @@
-- [Concepts](./Concepts)
-- [Labs](./Labs)
-
