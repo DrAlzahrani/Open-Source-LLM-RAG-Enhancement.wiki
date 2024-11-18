@@ -1,863 +1,180 @@
-{
- "cells": [
-  {
-   "cell_type": "markdown",
-   "id": "d05a9504-ace8-4c1c-ad45-8eab34f77fe4",
-   "metadata": {},
-   "source": [
-    "# Enhancing Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG) for Beginners\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## Introduction\n",
-    "Welcome to this beginner-friendly lab, where you'll learn how to build a **Retrieval-Augmented Generation (RAG)** pipeline to enhance the capabilities of **Large Language Models (LLMs)** such as **Mistral**. RAG allows LLMs to retrieve relevant information from external sources and generate precise, context-aware answers.\n",
-    "\n",
-    "In this lab, we'll use real-world data to demonstrate:\n",
-    "- How to collect and process web content.\n",
-    "- How to create a searchable vector database.\n",
-    "- How to use the database to augment **LLMs such as Mistral** for question answering.\n",
-    "\n",
-    "By the end of this lab, you'll have a working RAG pipeline ready to handle real-world queries using **Mistral** as our example.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## What You’ll Learn\n",
-    "1. The fundamentals of **Retrieval-Augmented Generation (RAG)**.\n",
-    "2. How to crawl websites and extract meaningful data.\n",
-    "3. Preprocessing and splitting text into manageable chunks.\n",
-    "4. Generating and storing vector embeddings.\n",
-    "5. Querying the vector database for relevant documents.\n",
-    "6. Integrating retrieval capabilities with **Mistral**.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## Who Is This Lab For?\n",
-    "This lab is designed for beginners who:\n",
-    "- Are curious about how to enhance **LLMs such as Mistral** with retrieval-based methods.\n",
-    "- Want hands-on experience building a RAG pipeline.\n",
-    "- Have basic Python programming skills.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## Prerequisites\n",
-    "- Basic knowledge of Python.\n",
-    "- **Jupyter Notebook** installed.\n",
-    "- Internet access for downloading resources.\n",
-    "\n",
-    "---\n",
-    "# Step 1: Setting Up the RAG Pipeline\n",
-    "\n",
-    "## Objective\n",
-    "Understand the components of a Retrieval-Augmented Generation (RAG) pipeline and set up the environment to build it.\n",
-    "\n",
-    "## What is RAG?\n",
-    "RAG enhances Large Language Models (LLMs), like **Mistral**, by enabling them to retrieve external information, making their responses more accurate and context-aware.\n",
-    "\n",
-    "## Workflow Overview\n",
-    "1. **Data Collection**: Fetch information from web sources using `requests` and `BeautifulSoup`.\n",
-    "2. **Data Preprocessing**: Clean and split data into chunks with `langchain` tools.\n",
-    "3. **Embedding Generation**: Represent text as vectors using Hugging Face models via `langchain-huggingface`.\n",
-    "4. **Vector Database Creation**: Store embeddings in `faiss-cpu` for efficient retrieval.\n",
-    "5. **Query and Augment LLM**: Use the database to retrieve relevant information and enhance LLM outputs.\n",
-    "\n",
-    "## Why RAG?\n",
-    "- Overcomes LLM limitations by retrieving real-time, relevant information.\n",
-    "- Ensures responses are grounded in external data sources.\n",
-    "\n",
-    "## Environment Setup\n",
-    "To implement this pipeline:\n",
-    "- Use Python 3.10 and Jupyter Notebook.\n",
-    "- Install the following libraries:\n",
-    "  - **`requests`**: Fetch web content.\n",
-    "  - **`beautifulsoup4`**: Parse and clean HTML pages.\n",
-    "  - **`langchain`**: Build RAG pipelines.\n",
-    "  - **`langchain-huggingface`**: Generate embeddings.\n",
-    "  - **`faiss-cpu`**: Enable efficient storage and querying of embeddings.\n",
-    "\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 6,
-   "id": "6c458a4e-ea42-49d5-ae77-8f5cf040050f",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "Python version: 3.10.15 (main, Sep  7 2024, 00:20:06) [Clang 16.0.0 (clang-1600.0.26.3)]\n",
-      "✅ Environment setup and required libraries installed successfully.\n"
-     ]
-    }
-   ],
-   "source": [
-    "# Install required libraries\n",
-    "!pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu --quiet\n",
-    "\n",
-    "# Confirm Python version\n",
-    "import sys\n",
-    "print(f\"Python version: {sys.version}\")\n",
-    "\n",
-    "print(\"✅ Environment setup and required libraries installed successfully.\")\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "7b969e3c-52a6-44cc-b821-e55ab0fc0d50",
-   "metadata": {},
-   "source": [
-    "---\n",
-    "\n",
-    "# Step 2: Data Collection\n",
-    "\n",
-    "## Objective\n",
-    "Extract all relevant web pages from a target website using recursive crawling to build a dataset for the RAG pipeline.\n",
-    "\n",
-    "## Why This Matters\n",
-    "- Automates data extraction from multiple pages on a website.\n",
-    "- Gathers comprehensive content for building a robust retrieval system.\n",
-    "\n",
-    "## Tools Used\n",
-    "1. **`requests`**: Fetches webpage content.\n",
-    "2. **`BeautifulSoup`**: Parses and extracts meaningful data from HTML pages.\n",
-    "3. **`urljoin`**: Ensures proper handling of relative URLs.\n",
-    "\n",
-    "## Example Website\n",
-    "We will crawl **[paperswithcode.com](https://paperswithcode.com/sota)**, a widely used resource by AI researchers, as an example. This website contains a wealth of information on state-of-the-art machine learning models, datasets, and methods.\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "b3dccad4-e3e8-459a-8868-95d0b44d20a9",
-   "metadata": {},
-   "source": [
-    "import requests\n",
-    "from bs4 import BeautifulSoup\n",
-    "from urllib.parse import urljoin\n",
-    "\n",
-    "def crawl_area_page(url, max_links=100, global_counter=None):\n",
-    "    \"\"\"\n",
-    "    Crawl the first level of a specific area page on paperswithcode.com and return all the links \n",
-    "    that contain 'sota' or 'task' in the path, limited to max_links.\n",
-    "    \n",
-    "    Args:\n",
-    "        url (str): URL of the specific area page (e.g., Computer Vision, NLP, etc.).\n",
-    "        max_links (int): Maximum number of links to crawl for this specific area.\n",
-    "        global_counter (list): A reference list that keeps track of the total crawled links across all areas.\n",
-    "        \n",
-    "    Returns:\n",
-    "        list: List of discovered links (URLs) that contain 'sota' or 'task' in the path.\n",
-    "    \"\"\"\n",
-    "    area_links = []\n",
-    "    visited_links = set()  # Set to keep track of unique links\n",
-    "    link_counter = 0  # Counter for tracking the number of valid links in this area\n",
-    "\n",
-    "    try:\n",
-    "        # Fetch the webpage content\n",
-    "        response = requests.get(url)\n",
-    "        response.raise_for_status()\n",
-    "        soup = BeautifulSoup(response.text, \"html.parser\")\n",
-    "        \n",
-    "        # Find all links in the page\n",
-    "        links = soup.find_all(\"a\", href=True)\n",
-    "        \n",
-    "        # Collect links containing 'sota' or 'task' in the URL path\n",
-    "        print(f\"\\nFolders and files in {url}:\")\n",
-    "        \n",
-    "        for link in links:\n",
-    "            full_url = urljoin(url, link[\"href\"])\n",
-    "            \n",
-    "            # Only keep links that contain 'sota' or 'task' in the path and are not visited before\n",
-    "            if (\"sota\" in full_url or \"task\" in full_url) and full_url not in visited_links:\n",
-    "                visited_links.add(full_url)  # Mark the link as visited\n",
-    "                area_links.append(full_url)  # Collect the full URL in the list\n",
-    "                text = link.get_text(strip=True)\n",
-    "                print(f\"- {text}: {full_url}\")\n",
-    "                \n",
-    "                # Increment the link counter for this area\n",
-    "                link_counter += 1\n",
-    "                \n",
-    "                # Update global counter (use a reference list)\n",
-    "                global_counter[0] += 1\n",
-    "                \n",
-    "                # Stop if we reach the max_links limit for this area or global counter reaches 100\n",
-    "                if link_counter >= max_links or global_counter[0] >= 100:\n",
-    "                    print(f\"\\n✅ Reached {max_links} links for {url} or global limit of 100 links. Stopping crawl.\")\n",
-    "                    break\n",
-    "    \n",
-    "    except Exception as e:\n",
-    "        print(f\"❌ Error loading {url}: {e}\")\n",
-    "    \n",
-    "    return area_links  # Return the list of links\n",
-    "\n",
-    "# List of URLs for each area\n",
-    "area_urls = [\n",
-    "    \"https://paperswithcode.com/area/computer-vision\",\n",
-    "    \"https://paperswithcode.com/area/natural-language-processing\",\n",
-    "    \"https://paperswithcode.com/area/medical\",\n",
-    "    \"https://paperswithcode.com/area/miscellaneous\",\n",
-    "    \"https://paperswithcode.com/area/methodology\",\n",
-    "    \"https://paperswithcode.com/area/time-series\",\n",
-    "    \"https://paperswithcode.com/area/graphs\",\n",
-    "    \"https://paperswithcode.com/area/speech\",\n",
-    "    \"https://paperswithcode.com/area/audio\",\n",
-    "    \"https://paperswithcode.com/area/reasoning\",\n",
-    "    \"https://paperswithcode.com/area/computer-code\",\n",
-    "    \"https://paperswithcode.com/area/adversarial\",\n",
-    "    \"https://paperswithcode.com/area/playing-games\",\n",
-    "    \"https://paperswithcode.com/area/knowledge-base\",\n",
-    "    \"https://paperswithcode.com/area/robots\",\n",
-    "    \"https://paperswithcode.com/area/music\"\n",
-    "]\n",
-    "\n",
-    "# Global counter to track the number of crawled links across all areas\n",
-    "global_counter = [0]\n",
-    "\n",
-    "# Collect all crawled links for each area\n",
-    "all_crawled_links = []\n",
-    "\n",
-    "for url in area_urls:\n",
-    "    crawled_links = crawl_area_page(url, max_links=100, global_counter=global_counter)\n",
-    "    all_crawled_links.extend(crawled_links)  # Append the results of each crawl to the list\n",
-    "\n",
-    "    # Stop crawling if the global counter has reached 100 links\n",
-    "    if global_counter[0] >= 100:\n",
-    "        break\n",
-    "\n",
-    "# Preview the crawled links\n",
-    "print(f\"\\n✅ Crawling complete. Processed {len(all_crawled_links)} unique links.\")\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "adbf7da3-faaf-4e8e-b700-a4fc3e29bae2",
-   "metadata": {},
-   "source": [
-    "---\n",
-    "\n",
-    "# Step 3: Preprocessing and Cleaning Crawled Data\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Objective\n",
-    "Transform the raw HTML content from Step 2 into clean, meaningful text chunks for further processing.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Why This Step?\n",
-    "- Raw HTML contains unnecessary elements such as JavaScript, CSS, and metadata.\n",
-    "- Cleaning ensures that only meaningful content (e.g., text from articles or main sections) is retained.\n",
-    "- Preprocessing prepares the text for chunking and embedding.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Implementation Details\n",
-    "- Use **BeautifulSoup** to filter specific HTML tags like `<p>`, `<div>`, and `<h1>`.\n",
-    "- Clean the extracted text by removing whitespace and non-informative data.\n",
-    "- Split the cleaned text into manageable chunks for embedding.\n",
-    "\n",
-    "---\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 84,
-   "id": "2c5da44f-88be-4666-b2ef-904a0f4e7eb2",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "🔄 Fetching content from: https://paperswithcode.com/sota\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/semantic-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/tumor-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/panoptic-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-semantic-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/weakly-supervised-semantic-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/representation-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/disentanglement\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/graph-representation-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/sentence-embeddings\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/network-embedding\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/classification-1\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/graph-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/audio-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/medical-image-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/real-time-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/salient-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/few-shot-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/ood-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/few-shot-image-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/fine-grained-image-classification\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/learning-with-noisy-labels\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/retrieval\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-retrieval\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/deep-hashing\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/table-retrieval\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/edge-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/2d-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/open-vocabulary-object-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/thermal-image-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/reinforcement-learning-1\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/off-policy-evaluation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/multi-objective-reinforcement-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-point-cloud-reinforcement-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/roomenv-v0\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/object\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-to-image-generation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/motion-synthesis\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/face-model\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/visual-prompting\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/domain-adaptation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/unsupervised-domain-adaptation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/domain-generalization\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/test-time-adaptation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/source-free-domain-adaptation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-generation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-to-image-translation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-inpainting\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-manipulation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/pose-estimation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/depth-estimation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-reconstruction\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/neural-rendering\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-to-3d\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/data-augmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-augmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-augmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/denoising\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-denoising\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/color-image-denoising\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/sar-image-despeckling\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/grayscale-image-denoising\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/autonomous-driving\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/autonomous-vehicles\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/self-driving-cars\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/simultaneous-localization-and-mapping\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/autonomous-navigation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/contrastive-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/deep-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/meta-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/few-shot-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/sample-probing\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/universal-meta-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/super-resolution\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-super-resolution\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/video-super-resolution\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/multi-frame-super-resolution\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/reference-based-super-resolution\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-human-pose-estimation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/keypoint-detection\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/3d-pose-estimation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/6d-pose-estimation-1\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/self-supervised-learning\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/point-cloud-pre-training\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/unsupervised-video-clustering\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/image-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/text-style-transfoer\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/scene-parsing\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/2d-semantic-segmentation\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/reflection-removal\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/visual-question-answering\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/visual-question-answering-1\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/machine-reading-comprehension\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/chart-question-answering\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/chart-understanding\n",
-      "🔄 Fetching content from: https://paperswithcode.com/task/anomaly-detection\n",
-      "✅ Cleaned data into 648 text chunks.\n",
-      "\n",
-      "Preview of cleaned chunks:\n",
-      "- Browse the State-of-the-Art in Machine Learning | Papers With CodeBrowse State-of-the-Art12,125benchmarks5,223tasks147,688papers with codeSubscribe to...\n",
-      "-                                                     benchmarks6008 papers with codeImage Classification486...\n",
-      "-                                                     benchmarks4280 papers with codeObject Detection385...\n"
-     ]
-    }
-   ],
-   "source": [
-    "import requests\n",
-    "from bs4 import BeautifulSoup\n",
-    "\n",
-    "def preprocess_and_clean_data(crawled_links):\n",
-    "    \"\"\"\n",
-    "    Fetches the content from each crawled link, cleans the HTML, and splits the data into chunks.\n",
-    "    \n",
-    "    Args:\n",
-    "        crawled_links (list): List of crawled URLs.\n",
-    "        \n",
-    "    Returns:\n",
-    "        list: List of cleaned text chunks.\n",
-    "    \"\"\"\n",
-    "    chunks = []\n",
-    "    \n",
-    "    for url in crawled_links:\n",
-    "        try:\n",
-    "            print(f\"🔄 Fetching content from: {url}\")\n",
-    "            # Fetch the webpage content\n",
-    "            response = requests.get(url)\n",
-    "            response.raise_for_status()  # Raise exception for HTTP errors\n",
-    "            \n",
-    "            # Parse the page with BeautifulSoup\n",
-    "            soup = BeautifulSoup(response.text, \"html.parser\")\n",
-    "            \n",
-    "            # Clean the HTML content by removing script, style, and other unwanted tags\n",
-    "            for script_or_style in soup(['script', 'style', 'footer', 'header', 'nav']):\n",
-    "                script_or_style.decompose()  # Remove these tags\n",
-    "                \n",
-    "            # Get the clean text content\n",
-    "            clean_text = soup.get_text(strip=True)\n",
-    "            \n",
-    "            # Split the text into chunks (e.g., by newlines or sentence length)\n",
-    "            chunks.extend(clean_text.split(\"\\n\"))  # You can customize how to split the chunks\n",
-    "            \n",
-    "        except Exception as e:\n",
-    "            print(f\"❌ Error fetching {url}: {e}\")\n",
-    "    \n",
-    "    # Remove empty or short chunks\n",
-    "    cleaned_chunks = [chunk for chunk in chunks if len(chunk) > 50]  # Adjust length filter as needed\n",
-    "    print(f\"✅ Cleaned data into {len(cleaned_chunks)} text chunks.\")\n",
-    "    \n",
-    "    return cleaned_chunks\n",
-    "\n",
-    "# Example usage\n",
-    "cleaned_data = preprocess_and_clean_data(all_crawled_links)\n",
-    "\n",
-    "# Preview the cleaned data (first few chunks)\n",
-    "print(f\"\\nPreview of cleaned chunks:\")\n",
-    "for chunk in cleaned_data[:3]:\n",
-    "    print(f\"- {chunk[:150]}...\")  # Show first 150 characters of each chunk\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "ffb08f48-27b1-4cd2-b320-bf5a400bada5",
-   "metadata": {},
-   "source": [
-    "---\n",
-    "# Step 4: Generating Embeddings\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Objective\n",
-    "Convert the preprocessed text chunks from Step 3 into numerical vector representations (embeddings). These embeddings enable efficient similarity searches and retrieval.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Why Generate Embeddings?\n",
-    "1. **Efficient Search**: For quick similarity comparisons.\n",
-    "2. **Augmenting LLMs**: Retrieve contextually relevant chunks to enhance LLM responses.\n",
-    "3. **Semantic Understanding**: Capture text meaning beyond simple keyword matching.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Tools Used\n",
-    "- **HuggingFace Models**: To create high-quality embeddings.\n",
-    "- **`langchain-huggingface` Integration**: For seamless use of HuggingFace models.\n",
-    "\n",
-    "---\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 85,
-   "id": "cc12ce10-a8ae-408c-ba7d-ff1c4be17011",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "🔄 Generating embeddings...\n",
-      "✅ Generated embeddings for 217 chunks.\n",
-      "\n",
-      "✅ Preview of generated embeddings:\n",
-      "[[-0.05231558531522751, -0.05827215313911438, -0.04890156909823418, -0.050566431134939194, 0.10884080082178116, -0.04418044537305832, -0.08209511637687683, -0.01733422465622425, 0.030429620295763016, -0.03254615142941475, -0.011776969768106937, -0.03242191672325134, 0.0639922246336937, 0.03357674926519394, -0.028349407017230988, 0.039025962352752686, 0.025845400989055634, 0.059322290122509, -0.10508785396814346, -0.0457395575940609, 0.03333286568522453, -0.01890888810157776, 0.0712490975856781, -0.07817766815423965, 0.05092732980847359, 0.101057268679142, -0.0174513328820467, -0.07112205028533936, 0.07475810497999191, -0.11345043033361435, 0.056995950639247894, 0.004747654777020216, 0.050681326538324356, 0.07634872198104858, 0.018069934099912643, 0.0792694091796875, 0.0009770208271220326, -0.02926977537572384, -0.021695265546441078, -0.06006292253732681, -0.013722420670092106, 0.04472135752439499, 0.0018412495264783502, 0.056673791259527206, 0.11932408064603806, -0.01613922230899334, -0.042212940752506256, -0.0844113826751709, -0.018514549359679222, 0.0065481821075081825, -0.06588734686374664, -0.03827157989144325, -0.02791728265583515, 0.04356217384338379, -0.06768711656332016, 0.014110946096479893, 0.05960268899798393, -0.016735022887587547, -0.003002909244969487, -0.0451323539018631, -0.07843560725450516, -0.026214906945824623, -0.008018669672310352, 0.014465278014540672, 0.030562320724129677, 0.00910125207155943, 0.0014479090459644794, -0.04628157615661621, -0.043472930788993835, -0.08917093276977539, -0.05247080698609352, 0.05478665232658386, 0.07622700184583664, 0.0008766917162574828, 0.0033241703640669584, 0.0638410821557045, 0.05786154419183731, -0.05584339052438736, 0.0805339440703392, -0.11568956822156906, 0.051167357712984085, 0.003567622508853674, 0.06554689258337021, 0.03455432131886482, 0.058389220386743546, -0.0071164448745548725, -0.07467208802700043, -0.011518238112330437, -0.022119851782917976, -0.003066175151616335, -0.05457292124629021, -0.06213552877306938, 0.07052921503782272, -0.00880240835249424, 0.003930044826120138, 0.010392213240265846, 0.09376326948404312, -0.031064171344041824, 0.0016480737831443548, 0.10724027454853058, 0.00585596589371562, 0.010478607378900051, 0.06704210489988327, -0.05624429136514664, -0.014655441045761108, -0.0082809804007411, 0.0985371321439743, -0.0074751414358615875, 0.05243286117911339, -0.06821604073047638, 0.10004857182502747, -0.0064165545627474785, -0.050199348479509354, -0.023250140249729156, 0.05511479452252388, -0.11632485687732697, 0.031130896881222725, -0.04503478482365608, 0.004468726459890604, 0.0349019318819046, -0.07716699689626694, 0.03239620104432106, -0.05141586437821388, 0.02731761336326599, -0.02591351419687271, -0.044125355780124664, 0.005916902795433998, 8.355855390710347e-33, 0.02449408918619156, -0.03562638908624649, -0.0022831892129033804, 0.056949764490127563, 0.04840945824980736, -0.031456850469112396, -0.012481038458645344, -0.011948931030929089, -0.12258030474185944, -0.029824858531355858, -0.05432730168104172, 0.003595992224290967, -0.0815439224243164, 0.16817164421081543, 0.04863152652978897, -0.0464065782725811, -0.0034021202009171247, 0.017555173486471176, 0.015112651512026787, -0.02074701339006424, 0.02240784280002117, -0.012353714555501938, 0.02796746976673603, 0.026649102568626404, 0.005695224739611149, 0.0393703393638134, 0.09762939810752869, -0.12145436555147171, 0.02143882028758526, 0.024811958894133568, -0.05751604959368706, 0.004283555317670107, 0.0032354393042623997, 0.0309579037129879, -0.03387068957090378, 0.00850086472928524, -0.07509475201368332, -0.008400363847613335, 0.03490757197141647, -0.035154350101947784, 0.01691284030675888, 0.06256107985973358, -0.01698085106909275, -0.06226426735520363, -0.08396758884191513, 0.028783610090613365, 0.03288581594824791, 0.044905442744493484, 0.017264558002352715, -0.0374596044421196, 0.020221641287207603, 0.01490926556289196, -0.030309615656733513, -0.012219400145113468, 0.0020723158959299326, -0.05582394450902939, 0.0372571125626564, 0.019898388534784317, 0.08962783962488174, 0.014533203095197678, 0.07094046473503113, 0.05932735651731491, 0.0004202180134598166, 0.09888370335102081, 0.061249278485774994, -0.005309530068188906, 0.02509344182908535, 0.05228670686483383, -0.04561096802353859, 0.028348464518785477, -0.029966605827212334, -0.0097457030788064, -0.013429030776023865, -0.01806540973484516, 0.030834496021270752, 0.010462875477969646, 0.0444815456867218, -0.07286274433135986, -0.0016514413291588426, 0.02715100161731243, -0.032656192779541016, 0.007049894426018, 0.021692071110010147, -0.17714565992355347, -0.0740949735045433, 0.022638751193881035, 0.050693221390247345, -0.09791948646306992, -0.031329020857810974, 0.008397592231631279, 0.04536609351634979, -0.024236051365733147, -0.05753900110721588, 0.012448133900761604, 0.05978616699576378, -6.447077378269547e-33, 0.00389469345100224, 0.03288676217198372, -0.0191115103662014, 0.027191640809178352, -0.018131397664546967, -0.04943754896521568, 0.0016913760919123888, 0.05561990290880203, 0.0016999532235786319, -0.05047588050365448, 0.038732849061489105, 0.01983626000583172, -0.018002206459641457, -0.052399978041648865, 0.0012776037910953164, -0.07388067245483398, 0.03502906858921051, 0.04365194961428642, -0.0060280137695372105, 0.10470409691333771, -0.041433364152908325, 0.0784413143992424, -0.104600690305233, 0.02446902170777321, 0.01917647384107113, 0.08032462745904922, -0.012441434897482395, -0.018362151458859444, -0.004271934740245342, -0.021308062598109245, -0.034674059599637985, 0.036791034042835236, -0.013345279730856419, -0.0031415901612490416, -0.07711462676525116, -0.00433490751311183, 0.000686398649122566, -0.05005113035440445, -0.00018914311658591032, 0.07005546241998672, 0.026266001164913177, -0.018816731870174408, -0.06572655588388443, -0.007860912010073662, -0.06495073437690735, -0.03431560844182968, -0.078122079372406, 0.005557664204388857, 0.03761223703622818, 0.03810301423072815, 0.009093089960515499, 0.022957079112529755, -0.05006009340286255, -0.030980752781033516, -0.014161769300699234, -0.0920577198266983, -0.037317801266908646, -0.03516015782952309, -0.004551606252789497, -0.04727708548307419, -0.021934418007731438, -0.016033994033932686, -0.002348514273762703, -0.05052495747804642, -0.0042029134929180145, -0.001919128349982202, -0.058534421026706696, -0.006101198028773069, -0.056633755564689636, 0.01888289861381054, -0.0027532868552953005, -0.060570910573005676, -0.012641539797186852, 0.043310899287462234, 0.06470079720020294, -0.044130101799964905, 0.031800128519535065, 0.006828521843999624, 0.03963615745306015, -0.07021955400705338, -0.0491865798830986, -0.02938612923026085, 0.07673380523920059, 0.09128309786319733, 0.0908748209476471, 0.06965891271829605, -0.008499892428517342, 0.00011288983660051599, 0.07611093670129776, 0.029873140156269073, -0.05132072791457176, 0.044211454689502716, 0.017112957313656807, 0.0765104815363884, -0.008644692599773407, -5.075644793350875e-08, -0.08672785758972168, -0.03374474123120308, -0.03497374802827835, 0.026221031323075294, -0.040579941123723984, -0.03429211676120758, -0.020415181294083595, 0.049207981675863266, -0.0009681330411694944, -0.0208722073584795, 0.07476499676704407, -0.0353478379547596, -0.04256730526685715, -0.09332218021154404, 0.025586213916540146, 0.10420079529285431, 0.06832628697156906, 0.044603947550058365, 0.030135363340377808, -0.04140971228480339, 0.027504855766892433, 0.03285326436161995, 0.0728335976600647, 0.021215112879872322, -0.0031317148823291063, -0.026491999626159668, -0.11610493063926697, 0.06503406167030334, 0.04916883260011673, -0.09618479758501053, 0.058327995240688324, 0.038585860282182693, -0.030910536646842957, -0.06711754947900772, 0.0942700132727623, 0.09746912121772766, 0.04421151056885719, 0.021164001896977425, -0.050363291054964066, 0.0018215109594166279, 0.05721861496567726, 0.04494703561067581, -0.01828724704682827, 0.011004051193594933, -0.05255630239844322, 0.008677667938172817, 0.026825079694390297, -0.05629957094788551, -0.016467027366161346, -0.04530254006385803, 0.003254736540839076, -0.08738699555397034, 0.0034631951712071896, 0.10052881389856339, 0.017304062843322754, -0.048946257680654526, 0.08285539597272873, -0.017471695318818092, 0.10593727231025696, 0.08974865078926086, 0.057509709149599075, -0.00933498702943325, -0.01207926869392395, -0.031153511255979538], [-0.0823381170630455, -0.056196581572294235, 0.009431526064872742, -0.08719822764396667, 0.017760440707206726, -0.031253308057785034, -0.1065225899219513, -0.01610109955072403, 0.018181107938289642, -0.039332110434770584, -0.02520586922764778, -0.11084207147359848, 5.547824548557401e-05, -0.002009315649047494, 0.034465741366147995, 0.033173270523548126, -0.01951753720641136, 0.07815481722354889, 0.006859942339360714, -0.06658425182104111, 0.10890650004148483, -0.053809382021427155, -0.014388603158295155, -0.04831311106681824, 0.07090304791927338, 0.07616685330867767, -0.009830533526837826, 0.016156570985913277, 0.09767940640449524, -0.05621817708015442, 0.07086048275232315, 0.1068955585360527, 0.07969502359628677, 0.07310472428798676, -0.0681837946176529, 0.029382048174738884, 0.016947396099567413, -0.02593345381319523, -0.05840009078383446, -0.05552214756608009, -0.11470850557088852, 0.042021576315164566, 0.07093002647161484, -0.06377878785133362, 0.051955413073301315, -0.03871520236134529, -0.03307510167360306, -0.04676858335733414, -0.0958818644285202, 0.029246237128973007, -0.05979001522064209, -0.07345876097679138, -0.0010427042143419385, -0.017027316614985466, -0.01595241203904152, 0.010812674649059772, 0.09583361446857452, -0.018296711146831512, 0.05016366019845009, 0.002728166291490197, -0.02203492633998394, -0.011819099076092243, 0.010406489484012127, 0.014383692294359207, -0.06816121190786362, -0.03295635059475899, 0.01839517615735531, -0.01355760544538498, -0.009156402200460434, -0.04947184398770332, -0.1181371733546257, -0.04406294599175453, 0.024640534073114395, 0.005486534908413887, -0.03781229257583618, 0.008860867470502853, 0.037194591015577316, -0.03786202520132065, 0.024783363565802574, -0.09959521144628525, 0.1194358840584755, 0.02200210653245449, 0.029923154041171074, 0.012209747917950153, -0.022243713960051537, 0.03483781963586807, -0.009913939982652664, 0.017989806830883026, 0.0008452539914287627, 0.04924535006284714, -0.0832805261015892, -0.03897545114159584, 0.048958148807287216, -0.0010540486546233296, 0.054816726595163345, -0.0005789361312054098, 0.019348254427313805, -0.09331163763999939, -0.030535656958818436, 0.05533876270055771, 0.03826476261019707, -0.049330320209264755, 0.0035797259770333767, -0.0686475932598114, 0.031328123062849045, -0.02964647114276886, 0.08638817071914673, 0.02938174642622471, -0.00623816205188632, -0.05932276323437691, 0.08304499834775925, 0.026668762788176537, -0.00547737767919898, -0.02466663159430027, 0.05672149732708931, 0.018663864582777023, -0.03743021935224533, -0.03277375176548958, 0.05140168219804764, 0.033729437738657, 0.007369781378656626, 0.016666416078805923, -0.05703909695148468, -0.05147165060043335, 0.02884325012564659, -0.03206280246376991, 0.01974399760365486, 6.820702380206657e-33, 0.03589961677789688, 0.05157929286360741, -0.02762983739376068, 0.06047499552369118, 0.10328088700771332, -0.06138881295919418, 0.01200037356466055, -0.02269546315073967, -0.021949028596282005, -0.052981916815042496, -0.002497231587767601, -0.057594411075115204, -0.08082184940576553, 0.07656692713499069, 0.05844373628497124, -0.03097018413245678, -0.01926562190055847, 0.053059086203575134, -0.03879278153181076, 0.05214393138885498, 0.017793601378798485, -0.009860777296125889, 0.059028785675764084, -0.014699158258736134, 0.02589457482099533, 0.10173412412405014, 0.10959788411855698, -0.069554403424263, 0.08754879236221313, 0.02009356953203678, -0.11510361731052399, -0.027019266039133072, 0.061249684542417526, -0.011324592866003513, -0.0039321682415902615, -0.0023022254463285208, -0.05202801525592804, -0.07297150045633316, -0.013889885507524014, 0.012636980973184109, 0.0673491433262825, 0.052878666669130325, -0.022757885977625847, -0.0509691946208477, -0.05289727449417114, -0.028702368959784508, 0.010736077092587948, 0.14000704884529114, -0.02062102034687996, 0.06826578825712204, 0.06106053665280342, 0.024905847385525703, -0.02974921278655529, -0.002684700069949031, -0.012334786355495453, -0.1097426638007164, 0.01037837378680706, -0.005037657916545868, 0.0477774403989315, 0.05938142165541649, -0.019052669405937195, 0.018453657627105713, -0.017581772059202194, 0.0025027203373610973, 0.03471041098237038, -0.02791965752840042, 0.04997636750340462, -0.003709430806338787, -0.03064659610390663, 0.04257639870047569, -0.015360359102487564, -0.05365568399429321, 0.03572564199566841, 0.03981615975499153, 0.04326340928673744, -0.024050189182162285, 0.06873797625303268, -0.049708686769008636, -0.01787610538303852, 0.06265448778867722, -0.045591630041599274, 0.062267132103443146, 0.027700381353497505, -0.10851867496967316, 0.016777755692601204, -0.05148440971970558, 0.028711793944239616, -0.05916929244995117, -0.04362926259636879, -0.0013038543984293938, -0.07522939890623093, -0.09918346256017685, -0.012889682315289974, 0.0827736109495163, -0.005077290814369917, -4.5408002300601213e-33, 0.029491344466805458, 0.05372002348303795, -0.010488525032997131, 0.07377354800701141, -0.02215038239955902, -0.057611916214227676, 0.0844067856669426, 0.04384499788284302, -0.006997492630034685, -0.08039352297782898, 0.041902508586645126, -0.0031947025563567877, 0.03017950803041458, 0.03991258144378662, 0.08386093378067017, -0.10871895402669907, 0.036378514021635056, -0.049683578312397, -0.045053113251924515, 0.08371973037719727, 0.014862952753901482, 0.06003786623477936, -0.022316157817840576, 0.04203547537326813, -0.06666549295186996, 0.10638134926557541, -0.00033260753843933344, 0.011405526660382748, 0.020715979859232903, 0.017974060028791428, 0.051618464291095734, -0.04071842506527901, -0.009064000099897385, -0.013019591569900513, -0.01946835033595562, -0.01537928357720375, 0.08855835348367691, -0.03333868086338043, -0.02396765723824501, 0.06023995578289032, 0.04311496019363403, -0.0014800367644056678, -0.01632285676896572, 0.03526882454752922, -0.005032435525208712, -0.03643866255879402, -0.051660578697919846, 0.00045463567948900163, 0.0063447910360991955, -0.03106962889432907, 0.0022747365292161703, 0.04833432659506798, 0.018634259700775146, 0.009724815376102924, -0.05601288005709648, -0.09746720641851425, -0.07157310098409653, -0.01626482419669628, 0.026907101273536682, 0.00551207922399044, -0.04516732320189476, -0.11393344402313232, -0.011488988995552063, -0.1362231820821762, 0.013499846681952477, 0.0633801743388176, -0.05044069513678551, -0.029050037264823914, -0.034163422882556915, 0.006963365711271763, 0.0016548146959394217, -0.011800296604633331, -0.04911307245492935, 0.028483618050813675, 0.0047001466155052185, -0.0069770063273608685, -0.011527898721396923, -0.029033629223704338, 0.057458456605672836, -0.11075808852910995, -0.050413828343153, -0.012598664499819279, 0.08324357122182846, 0.019713349640369415, 0.04073004797101021, 0.011068576946854591, -0.006343350745737553, 0.056719567626714706, 0.023056792095303535, 0.028373217210173607, -0.05484934523701668, 0.08844322711229324, 0.027108512818813324, 0.09199795126914978, 0.053815536201000214, -4.999695235596846e-08, -0.0582033209502697, 0.0029712978284806013, 0.016481634229421616, -0.026676315814256668, -0.03273356705904007, -0.03308470547199249, -0.009427555836737156, -0.013991137035191059, 0.09059043228626251, -0.07200874388217926, 0.071089968085289, 0.015758967027068138, -0.003970709163695574, -0.005806073546409607, 0.018226061016321182, 0.10098598897457123, -0.06373828649520874, 0.05938325822353363, -0.009181075729429722, -0.06574980169534683, 0.0562346912920475, 0.019351128488779068, 0.048472024500370026, -0.02910626493394375, -0.04902314394712448, -0.07151015102863312, -0.030499672517180443, 0.06675054877996445, 0.08341331779956818, -0.05287676677107811, 0.014729500748217106, 0.04451333358883858, 0.024059273302555084, -0.02719455026090145, 0.07392843812704086, -0.05023336037993431, -0.06592094153165817, 0.014684964902698994, 0.07473544776439667, 0.004913643468171358, 0.07340526580810547, 0.04181227833032608, -0.05057452619075775, 0.011887839995324612, -0.055079612880945206, -0.037448324263095856, 0.008245661854743958, -0.11792035400867462, -0.02164413034915924, -0.011212591081857681, -0.029182231053709984, -0.00564259709790349, -0.0052125658839941025, 0.06063558906316757, 0.098565474152565, 0.047757331281900406, 0.0353592224419117, 0.008658447302877903, 0.09020570665597916, 0.07186836749315262, 0.002108424436300993, -0.025071116164326668, -0.007974999956786633, 0.0027895246166735888], [-0.09695576131343842, 0.014159614220261574, 0.022500311955809593, -0.025373142212629318, 0.07844860106706619, -0.008082913234829903, -0.09126786142587662, -0.008259216323494911, 0.0030415537767112255, -0.062416285276412964, -0.05903138220310211, -0.03866427019238472, 0.05084048584103584, 0.019240183755755424, -0.03862138092517853, -0.01257889624685049, -0.02140536718070507, 0.08591396361589432, -0.04081306606531143, -0.028044287115335464, 0.03355292230844498, -0.020675141364336014, 0.012471195310354233, -0.05824096128344536, 0.05391525849699974, 0.05175378918647766, -0.048517387360334396, -0.05948653072118759, 0.04897552728652954, -0.07479191571474075, 0.055505864322185516, 0.03758065402507782, 0.07315593957901001, 0.09211452305316925, 0.00433028768748045, 0.0681719034910202, 0.024773048236966133, 0.013521022163331509, -0.003915955778211355, -0.033401865512132645, -0.04767856374382973, -0.031229635700583458, 0.008488799445331097, -0.02902236208319664, 0.08026668429374695, -0.031890954822301865, -0.023476900532841682, 0.038016427308321, -0.041410837322473526, 0.05666470527648926, -0.11580939590930939, -0.05517657473683357, -0.02226240374147892, 0.032889410853385925, -0.01762375421822071, 0.001164529356174171, 0.01844758912920952, -0.020308375358581543, 0.01013713888823986, 0.014438854530453682, -0.0438479483127594, 0.0304887592792511, -0.04459815472364426, 0.013041950762271881, -0.023793423548340797, 0.01039908453822136, -0.01679696887731552, -0.013291900046169758, 0.004852313548326492, -0.02084866166114807, -0.11258363723754883, 0.04414130002260208, 0.06473037600517273, 0.02015233039855957, -0.026864012703299522, 0.029084572568535805, -0.014080842956900597, -0.08704692870378494, 0.039798554033041, -0.14255282282829285, 0.12066897004842758, 0.009649621322751045, 0.051037538796663284, 0.004143949132412672, 0.012883195653557777, 0.0025930453557521105, 0.01693819649517536, 0.0026733141858130693, 0.0016503633232787251, 0.04924134910106659, -0.10771884024143219, -0.041468191891908646, 0.08064644783735275, -0.031339049339294434, 0.005631466396152973, 0.018838932737708092, 0.011278045363724232, -0.09750190377235413, 0.02913341298699379, 0.06888527423143387, 0.043419450521469116, -0.04459984228014946, 0.03943943604826927, -0.07346358895301819, 0.0640641450881958, -0.004956926219165325, 0.07683922350406647, 0.018426187336444855, 0.01691528968513012, -0.04375726729631424, 0.010554295964539051, -0.01254159864038229, -0.05267522856593132, -0.11136265099048615, 0.026091696694493294, 0.002967942738905549, -0.0740266740322113, -0.06577957421541214, 0.042068447917699814, -0.0346582792699337, -0.008264089934527874, 0.02880891039967537, -0.02938249334692955, -0.023704035207629204, 0.060530390590429306, -0.026217738166451454, 0.05741335079073906, 1.0502106771904266e-32, 0.01503022387623787, 0.06367199867963791, -0.05566896125674248, 0.0029404994565993547, 0.11524813622236252, -0.032513801008462906, -0.05962652713060379, -0.04716091230511665, -0.10323719680309296, -0.09580659121274948, -0.010347293689846992, -0.032334212213754654, -0.06569049507379532, 0.10858335345983505, 0.015603349544107914, -0.038074810057878494, -0.04225287213921547, 0.09028993546962738, -0.018297242000699043, 0.07113288342952728, 0.009929602965712547, -0.01947166584432125, 0.05470488592982292, 0.03442292660474777, -0.01416394580155611, 0.08268710970878601, 0.09223418682813644, -0.06242482736706734, 0.02339205890893936, 0.027822425588965416, -0.06011008843779564, -0.041581809520721436, 0.011949767358601093, -0.034980062395334244, 0.029574332758784294, 0.014539077877998352, -0.022987162694334984, -0.08983678370714188, -0.053090035915374756, -0.009482507593929768, -0.03171822056174278, 0.059703145176172256, -0.04862824082374573, -0.04746924340724945, -0.053433146327733994, 0.053936269134283066, 0.06595528870820999, 0.12436771392822266, 0.03829086944460869, 0.044817037880420685, 0.07377254217863083, 0.044820498675107956, -0.03715135529637337, -0.04523434862494469, -0.026617642492055893, -0.08806277811527252, 0.01504078321158886, -0.08345034718513489, 0.06447981297969818, -0.0014375192113220692, 0.023380311205983162, -0.004911964293569326, 0.011343163438141346, -0.03811853379011154, 0.015547567047178745, -0.08741000294685364, 0.05700675770640373, 0.024946952238678932, -0.008412959985435009, 0.02726846933364868, 0.05436771363019943, -0.05191090703010559, 0.008091957308351994, 0.04031961411237717, 0.01742030493915081, 0.00020942209812346846, 0.021869022399187088, -0.006395729258656502, -0.0167730413377285, 0.05233157426118851, -0.10834848880767822, -0.025655830278992653, 0.05704641342163086, -0.10869625210762024, 0.013137553818523884, -0.03731660917401314, 0.07341919094324112, -0.010203486308455467, -0.05816570296883583, 0.003481477964669466, 0.03379146382212639, -0.027634747326374054, 0.002650015987455845, 0.024378690868616104, 0.03020583465695381, -8.410130903623689e-33, 0.00866443756967783, 0.06167169287800789, -0.07078748196363449, 0.09638304263353348, -0.04758273810148239, -0.013817104510962963, 0.035527486354112625, 0.1051572859287262, 0.04146598279476166, -0.0664537325501442, -0.0036249198019504547, -0.019233042374253273, -0.014781446196138859, -0.05075709894299507, 0.014782258309423923, -0.10462883859872818, 0.046644747257232666, -0.029212627559900284, -0.06805670261383057, 0.10254243016242981, 0.03587673231959343, 0.048537757247686386, -0.09445567429065704, 0.11332457512617111, 0.005046039819717407, 0.12023448944091797, 0.045944228768348694, 0.0018866868922486901, -0.057476453483104706, -0.005960320588201284, -0.0010559102520346642, 0.03030500002205372, -0.03302198648452759, -0.002035802463069558, -0.007670056540518999, -0.025172920897603035, 0.0742979571223259, -0.03544390946626663, -0.043824467808008194, 0.03798980638384819, 0.09710777550935745, 0.02451442927122116, -0.05198094993829727, 0.0057891313917934895, -0.04522165283560753, -0.03866342082619667, -0.10139536112546921, 0.08003485202789307, 0.04654392600059509, 0.025788070634007454, -0.027635954320430756, -0.010484982281923294, -0.04381813853979111, -0.020243212580680847, -0.034328632056713104, -0.05967247486114502, -0.055994629859924316, 0.039765190333127975, 0.012085038237273693, 0.02421420067548752, -0.06972132623195648, -0.08564674109220505, 0.03316613659262657, -0.06738545745611191, 0.022182319313287735, -0.011132966727018356, -0.05981121212244034, -0.008690319024026394, -0.044198594987392426, 0.06858347356319427, 0.07450595498085022, -0.031881093978881836, -0.04126400500535965, 0.03502780944108963, 0.024867743253707886, 0.013034909963607788, 0.044400088489055634, 0.05005878582596779, 0.003244874533265829, -0.04347464442253113, -0.03304969519376755, 0.032960787415504456, 0.06044864282011986, 0.10311684757471085, 0.01905866526067257, 0.01511707529425621, 0.001532697700895369, 0.021684397011995316, -0.0005626297206617892, 0.0628354474902153, -0.04389689862728119, 0.08893728256225586, 0.03031805343925953, 0.13212572038173676, 0.011112396605312824, -5.368247357750988e-08, -0.07144098728895187, 0.04170428588986397, -0.05244465172290802, -0.016718070954084396, -0.0882081687450409, -0.019535154104232788, -0.0019776029512286186, 0.03927098214626312, 0.04304153472185135, -0.09654592722654343, 0.11152596771717072, -0.049519024789333344, -0.02123192884027958, -0.029762040823698044, 0.0013322397135198116, 0.01332160085439682, -0.02516706846654415, 0.03144804760813713, -0.07755952328443527, -0.081938736140728, -0.02659556083381176, 0.033336758613586426, -0.028242362663149834, -0.020138729363679886, -0.04834931343793869, 0.03887486457824707, -0.010716100223362446, 0.04911845922470093, 0.044951263815164566, -0.06692947447299957, 0.034177787601947784, 0.09497348964214325, -0.03981383144855499, -0.041268885135650635, 0.0644247829914093, 0.023314103484153748, -0.0517653152346611, 0.015851598232984543, -0.016368066892027855, -0.020451083779335022, 0.04350976273417473, 0.025213614106178284, -0.020960969850420952, -0.01946377567946911, -0.011833994649350643, -0.010133654810488224, 0.034942157566547394, -0.13454246520996094, 0.008492174558341503, 0.011508682742714882, -0.0046698483638465405, -0.055805277079343796, 0.00997853558510542, 0.061313219368457794, 0.07198837399482727, -0.0029982440173625946, 0.06538255512714386, 0.0050619118846952915, 0.08417907357215881, 0.04756172001361847, 0.029213082045316696, -0.01209803856909275, 0.01936163567006588, 0.033780135214328766]]\n"
-     ]
-    }
-   ],
-   "source": [
-    "# Step 4: Generate Embeddings\n",
-    "\n",
-    "from langchain_huggingface import HuggingFaceEmbeddings\n",
-    "\n",
-    "def generate_embeddings(chunks, model_name=\"sentence-transformers/all-MiniLM-L6-v2\"):\n",
-    "    \"\"\"\n",
-    "    Generate vector embeddings for the given text chunks.\n",
-    "\n",
-    "    Args:\n",
-    "        chunks (list): A list of preprocessed text chunks from Step 3.\n",
-    "        model_name (str): Name of the HuggingFace model to use for embedding generation.\n",
-    "\n",
-    "    Returns:\n",
-    "        list: A list of vector embeddings.\n",
-    "    \"\"\"\n",
-    "    print(\"🔄 Generating embeddings...\")\n",
-    "    embedding_model = HuggingFaceEmbeddings(model_name=model_name)\n",
-    "    embeddings = [embedding_model.embed_query(chunk) for chunk in chunks]\n",
-    "    print(f\"✅ Generated embeddings for {len(chunks)} chunks.\")\n",
-    "    return embeddings\n",
-    "\n",
-    "# Example usage: Generate embeddings for the preprocessed chunks from Step 3\n",
-    "embeddings = generate_embeddings(preprocessed_chunks)\n",
-    "\n",
-    "# Preview the generated embeddings\n",
-    "print(f\"\\n✅ Preview of generated embeddings:\\n{embeddings[:3]}\")\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "a5ded4a8-f68d-41f9-84f3-a0779ffe3bdc",
-   "metadata": {},
-   "source": [
-    "# Step 5: Storing Embeddings in FAISS\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Objective\n",
-    "Store the generated embeddings from Step 4 into a vector database (FAISS) for efficient similarity searches.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Why FAISS?\n",
-    "1. **High Performance**: Optimized for fast similarity search.\n",
-    "2. **Compact Storage**: Efficiently stores high-dimensional vectors.\n",
-    "3. **Scalability**: Handles large datasets seamlessly.\n",
-    "\n",
-    "---\n",
-    "\n",
-    "### Tools Used\n",
-    "- **FAISS (Facebook AI Similarity Search)**: A library for efficient vector indexing and retrieval.\n",
-    "- **Integration with LangChain**: Simplifies vector store creation and querying.\n",
-    "\n",
-    "---\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 105,
-   "id": "9fed6780-27f0-4ac8-9c63-193558338032",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "🔄 Storing embeddings in FAISS...\n",
-      "✅ Embeddings stored in FAISS and saved at '/Users/nabeelalzahrani/Desktop/team/1/faiss_index'.\n",
-      "\n",
-      "✅ FAISS vector store contains 217 vectors.\n",
-      "FAISS index saved at: /Users/nabeelalzahrani/Desktop/team/1/faiss_index\n"
-     ]
-    }
-   ],
-   "source": [
-    "import os\n",
-    "from langchain.vectorstores import FAISS\n",
-    "from langchain.embeddings import HuggingFaceEmbeddings\n",
-    "\n",
-    "def store_embeddings_in_faiss(chunks, embeddings, db_path=\"faiss_index\"):\n",
-    "    \"\"\"\n",
-    "    Store embeddings and corresponding text chunks in a FAISS vector database.\n",
-    "\n",
-    "    Args:\n",
-    "        chunks (list): List of preprocessed text chunks.\n",
-    "        embeddings (list): List of vector embeddings corresponding to the chunks.\n",
-    "        db_path (str): Path to save the FAISS index.\n",
-    "\n",
-    "    Returns:\n",
-    "        FAISS: The FAISS vector database instance.\n",
-    "    \"\"\"\n",
-    "    print(\"🔄 Storing embeddings in FAISS...\")\n",
-    "    \n",
-    "    # Initialize the HuggingFace embedding model\n",
-    "    embedding_model = HuggingFaceEmbeddings(model_name=\"sentence-transformers/all-MiniLM-L6-v2\")\n",
-    "    \n",
-    "    # Create a FAISS vector store\n",
-    "    vector_db = FAISS.from_texts(texts=chunks, embedding=embedding_model)\n",
-    "    \n",
-    "    # Save the vector store to disk\n",
-    "    vector_db.save_local(db_path)\n",
-    "    \n",
-    "    # Get the absolute path where the FAISS index is saved\n",
-    "    absolute_path = os.path.abspath(db_path)\n",
-    "    print(f\"✅ Embeddings stored in FAISS and saved at '{absolute_path}'.\")\n",
-    "    \n",
-    "    return vector_db, absolute_path\n",
-    "\n",
-    "# Example usage: Store embeddings and text chunks in FAISS\n",
-    "vector_db, index_path = store_embeddings_in_faiss(preprocessed_chunks, embeddings)\n",
-    "\n",
-    "# Test: Get the total number of vectors in the FAISS index\n",
-    "print(f\"\\n✅ FAISS vector store contains {vector_db.index.ntotal} vectors.\")\n",
-    "\n",
-    "# Print the full path of the FAISS index\n",
-    "print(f\"FAISS index saved at: {index_path}\")\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "e9857c51-f15c-4019-8a24-f57d038eefd6",
-   "metadata": {},
-   "source": [
-    "---\n",
-    "# Step 6: Querying the FAISS Vector Database\n",
-    "\n",
-    "## Objective\n",
-    "In this step, we will query the FAISS index using a search query to retrieve the top `k` most relevant documents based on their vector embeddings.\n",
-    "\n",
-    "## Why This Step?\n",
-    "Using FAISS allows us to efficiently find documents most similar to the query. This is essential for augmenting a language model with relevant information to enhance its responses.\n",
-    "\n",
-    "## Tools Used:\n",
-    "- **FAISS**: A library for fast similarity search and clustering of dense vectors.\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 119,
-   "id": "c221d019-5711-4e95-8f09-7d7063b3e933",
-   "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "🔄 Attempting to load the FAISS index from directory: /Users/nabeelalzahrani/Desktop/team/1/faiss_index/\n",
-      "✅ FAISS index loaded successfully.\n",
-      "🔍 Querying FAISS for: 'What is image classification?'...\n",
-      "✅ Retrieved 5 results.\n",
-      "\n",
-      "🔍 Query Results:\n",
-      "\n",
-      "Result 1:\n",
-      "Text: The ImageNet project does not own the copyright of the images, therefore only thumbnails and URLs of images are provided There are matched devtest sets which are derived from the same sources as those in the training set, and mismatched sets which do not closely resemble any seen at training time Since 2010 the dataset is used in the ImageNet Large Scale Visual Recognition Challenge ILSVRC, a benchmark in image classification and object detection 3,302PAPERS 1BENCHMARK CelebFaces Attributes dataset contains 202,599 face images of the size 178218 from 10,177 celebrities, each annotated with 40 binary labels indicating facial attributes like hair color, gender and age These questions require an understanding of vision, language and commonsense knowledge to answer In NeurIPS, 2016 Each class consists of between 40 and 258 images These preferences take the form of tuples, each the result of a person expressing a preference a 0-5 star rating for a movie at a particular time If the long\n",
-      "\n",
-      "Result 2:\n",
-      "Text: in 50 cities during several months, daytimes, and good weather conditions The images were crawled from Flickr, thus inheriting all the biases of that website, and automatically aligned and cropped using dlib 1,185PAPERS 4BENCHMARKS Oxford 102 Flower is an image classification dataset consisting of 102 flower categories The corpus is also commonly used for character-level and word-level Language Modelling 1,837PAPERS 21BENCHMARKS ShapeNet is a large scale repository for 3D CAD models developed by researchers from Stanford University, Princeton University and the Toyota Technological Institute at Chicago, USA 1,114PAPERS 28BENCHMARKS The Places dataset is proposed for scene recognition and contains more than 2.5 million images covering more than 205 scene categories with more than 5,000 images per category 1,698PAPERS 11BENCHMARKS Visual Question Answering VQA is a dataset containing open-ended questions about images 1,834PAPERS 13BENCHMARKS The Multi-Genre Natural Language Inference\n",
-      "\n",
-      "Result 3:\n",
-      "Text: 4BENCHMARKS Annotators were instructed to judge the relation between sentences given that they describe the same event 1,092PAPERS 8BENCHMARKS The STL-10 is an image dataset derived from ImageNet and popularly used to evaluate algorithms of unsupervised feature learning or self-taught learning ILSVRC annotations fall into one of two categories 1 image-level annotation of a binary label for the presence or absence of an object class in the image, e.g., there are cars in this image but there are no tigers, and 2 object-level annotation of a tight bounding box and class label around an object instance in the image, e.g., there is a screwdriver centered at position 20,25 with width of 50 pixels and height of 30 pixels 1,745PAPERS 25BENCHMARKS The IMDb Movie Reviews dataset is a binary sentiment analysis dataset consisting of 50,000 reviews from the Internet Movie Database IMDb labeled as positive or negative It also has good coverage of accessories such as eyeglasses, sunglasses, hats,\n",
-      "\n",
-      "Result 4:\n",
-      "Text: questions written adversarially by crowdworkers in forms that are similar to the answerable ones 2,141PAPERS 9BENCHMARKS The Caltech-UCSD Birds-200-2011 CUB-200-2011 dataset is the most widely-used dataset for fine-grained visual categorization task Each Wikipedia page has a passage or long answer annotated on the page that answers the question and one or more short spans from the annotated passage containing the actual answer Because the questions and answers are produced by humans through crowdsourcing, it is more diverse than some other question-answering datasets The cropped images are centered in the digit of interest, but nearby digits and other distractors are kept in the image The real images of complex scenes consist of 8 forward-facing scenes captured with a cellphone at a size of 1008x756 pixels 1,666PAPERS 4BENCHMARKS MuJoCo multi-joint dynamics with contact is a physics engine used to implement environments to benchmark Reinforcement Learning methods 1,157PAPERS\n",
-      "\n",
-      "Result 5:\n",
-      "Text: for validation and 6008 samples for testing 7,325PAPERS 52BENCHMARKS Cityscapes is a large-scale database which focuses on semantic understanding of urban street scenes 10921 dataset results The CIFAR-10 dataset Canadian Institute for Advanced Research, 10 classes is a subset of the Tiny Images dataset and consists of 60000 32x32 color images The Visual Genome dataset also presents 108K images with densely annotated objects, attributes and relationships The task is to determine whether the context sentence contains the answer to the question Each record in the dataset includes ICD-9 codes, which identify diagnoses and procedures performed The dataset contains three parts with the first 2 being synthetic renderings of objects called Diffuse Synthetic 360 and Realistic Synthetic 360 while the third is real images of complex scenes These preferences were entered by way of the MovieLens web site1 a recommender system that asks its users to give movie ratings in order to receive\n"
-     ]
-    }
-   ],
-   "source": [
-    "import os\n",
-    "from langchain.vectorstores import FAISS\n",
-    "from langchain.embeddings import HuggingFaceEmbeddings\n",
-    "\n",
-    "def load_faiss_index(index_path='/Users/nabeelalzahrani/Desktop/team/1/faiss_index/', embedding_model=\"sentence-transformers/all-MiniLM-L6-v2\"):\n",
-    "    \"\"\"\n",
-    "    Load the FAISS index and the embedding model used for storing the documents.\n",
-    "    \n",
-    "    Args:\n",
-    "        index_path (str): Path to the directory containing the FAISS index.\n",
-    "        embedding_model (str): Hugging Face model name used for embeddings.\n",
-    "    \n",
-    "    Returns:\n",
-    "        vector_db (FAISS): Loaded FAISS vector store.\n",
-    "        embedding_model (HuggingFaceEmbeddings): Embedding model.\n",
-    "    \"\"\"\n",
-    "    # Check if the index directory exists\n",
-    "    if not os.path.exists(index_path):\n",
-    "        print(f\"❌ Error: FAISS index directory does not exist at the path: {index_path}\")\n",
-    "        print(f\"Please check the path and ensure that the directory {index_path} exists.\")\n",
-    "        return None, None\n",
-    "\n",
-    "    # Load the embedding model\n",
-    "    embedding_model = HuggingFaceEmbeddings(model_name=embedding_model)\n",
-    "\n",
-    "    # Try to load the FAISS index\n",
-    "    try:\n",
-    "        # Use the directory of the index path to load the FAISS index\n",
-    "        print(f\"🔄 Attempting to load the FAISS index from directory: {index_path}\")\n",
-    "        vector_db = FAISS.load_local(index_path, embedding_model, allow_dangerous_deserialization=True)\n",
-    "        print(\"✅ FAISS index loaded successfully.\")\n",
-    "    except Exception as e:\n",
-    "        print(f\"❌ Error loading FAISS index: {e}\")\n",
-    "        print(f\"Possible reasons for this error could be:\")\n",
-    "        print(f\" 1. The index files may be corrupted.\")\n",
-    "        print(f\" 2. The index file path could be incorrect.\")\n",
-    "        print(f\" 3. The FAISS index might be in an incompatible format.\")\n",
-    "        print(f\"Please verify the index file path and format. Ensure the index was saved correctly.\")\n",
-    "        return None, None  # Return None if loading fails\n",
-    "\n",
-    "    return vector_db, embedding_model\n",
-    "\n",
-    "# Example usage\n",
-    "index_path = '/Users/nabeelalzahrani/Desktop/team/1/faiss_index/'  # Correct directory path to FAISS index\n",
-    "query = \"What is image classification?\"\n",
-    "\n",
-    "# Load the FAISS index and embedding model\n",
-    "vector_db, embedding_model = load_faiss_index(index_path)\n",
-    "\n",
-    "if vector_db is not None:\n",
-    "    # Query the FAISS vector database\n",
-    "    results = query_faiss(vector_db, query, top_k=5)\n",
-    "\n",
-    "    # Display the results\n",
-    "    print(\"\\n🔍 Query Results:\")\n",
-    "    for i, result in enumerate(results, start=1):\n",
-    "        print(f\"\\nResult {i}:\")\n",
-    "        print(f\"Text: {result.page_content}\")\n",
-    "else:\n",
-    "    print(\"❌ FAISS index loading failed. Please check the index file path.\")\n"
-   ]
-  },
-  {
-   "cell_type": "markdown",
-   "id": "35df626c-1a83-4496-b2a8-035908f48569",
-   "metadata": {},
-   "source": [
-    "---\n",
-    "# Step 7: Enhancing the LLM with Retrieved Information\n",
-    "\n",
-    "In this step, we will combine the retrieved documents (or chunks) from the FAISS database with the LLM to provide more context-aware and accurate responses. The goal is to feed the LLM with the most relevant information from the database so that it can generate responses that are not only contextually rich but also based on the most recent and relevant data.\n",
-    "\n",
-    "### Key tasks in this step:\n",
-    "- **Integrating the LLM (e.g., Mistral) with FAISS**: Use the FAISS query results to provide context to the LLM.\n",
-    "- **Formulating the Prompt**: Create a prompt that includes both the query and the retrieved documents.\n",
-    "- **Generating a Response**: Use the LLM (such as Mistral) to generate a response based on the retrieved context.\n",
-    "\n",
-    "### Let's break down the process:\n",
-    "\n",
-    "1. **Integrate the Query Results with the LLM**: Once you get the top results from FAISS, you can use them as context for your prompt. This context will be combined with the original query and fed into the model.\n",
-    "\n",
-    "2. **Construct the Prompt**: A typical format for combining context and a query might look like this:\n",
-    "\n",
-    "    ```\n",
-    "    Question: {query}\n",
-    "    Relevant Information: {retrieved_documents}\n",
-    "    Answer:\n",
-    "    ```\n",
-    "\n",
-    "3. **Generate the Response**: Use the LLM to generate a response based on the combined input (query + context).\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": 126,
-   "id": "41732132-8dd5-4e0e-9198-7e282a9bb886",
-   "metadata": {},
-   "outputs": [
-    {
-     "ename": "ValueError",
-     "evalue": "The de-serialization relies loading a pickle file. Pickle files can be modified to deliver a malicious payload that results in execution of arbitrary code on your machine.You will need to set `allow_dangerous_deserialization` to `True` to enable deserialization. If you do this, make sure that you trust the source of the data. For example, if you are loading a file that you created, and know that no one else has modified the file, then this is safe to do. Do not set this to `True` if you are loading a file from an untrusted source (e.g., some random site on the internet.).",
-     "output_type": "error",
-     "traceback": [
-      "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
-      "\u001b[0;31mValueError\u001b[0m                                Traceback (most recent call last)",
-      "Cell \u001b[0;32mIn[126], line 22\u001b[0m\n\u001b[1;32m     19\u001b[0m     \u001b[38;5;28;01mreturn\u001b[39;00m vector_db, embedding_model\n\u001b[1;32m     21\u001b[0m \u001b[38;5;66;03m# Load the FAISS index\u001b[39;00m\n\u001b[0;32m---> 22\u001b[0m vector_db, embedding_model \u001b[38;5;241m=\u001b[39m \u001b[43mload_faiss_index\u001b[49m\u001b[43m(\u001b[49m\u001b[43mindex_path\u001b[49m\u001b[38;5;241;43m=\u001b[39;49m\u001b[38;5;124;43m\"\u001b[39;49m\u001b[38;5;124;43mfaiss_index\u001b[39;49m\u001b[38;5;124;43m\"\u001b[39;49m\u001b[43m)\u001b[49m\n\u001b[1;32m     24\u001b[0m \u001b[38;5;66;03m# Function to query FAISS database\u001b[39;00m\n\u001b[1;32m     25\u001b[0m \u001b[38;5;28;01mdef\u001b[39;00m \u001b[38;5;21mquery_faiss\u001b[39m(vector_db, query, top_k\u001b[38;5;241m=\u001b[39m\u001b[38;5;241m5\u001b[39m):\n",
-      "Cell \u001b[0;32mIn[126], line 18\u001b[0m, in \u001b[0;36mload_faiss_index\u001b[0;34m(index_path, embedding_model)\u001b[0m\n\u001b[1;32m     16\u001b[0m \u001b[38;5;28;01mdef\u001b[39;00m \u001b[38;5;21mload_faiss_index\u001b[39m(index_path\u001b[38;5;241m=\u001b[39m\u001b[38;5;124m'\u001b[39m\u001b[38;5;124mfaiss_index\u001b[39m\u001b[38;5;124m'\u001b[39m, embedding_model\u001b[38;5;241m=\u001b[39m\u001b[38;5;124m\"\u001b[39m\u001b[38;5;124msentence-transformers/all-MiniLM-L6-v2\u001b[39m\u001b[38;5;124m\"\u001b[39m):\n\u001b[1;32m     17\u001b[0m     embedding_model \u001b[38;5;241m=\u001b[39m HuggingFaceEmbeddings(model_name\u001b[38;5;241m=\u001b[39membedding_model)\n\u001b[0;32m---> 18\u001b[0m     vector_db \u001b[38;5;241m=\u001b[39m \u001b[43mFAISS\u001b[49m\u001b[38;5;241;43m.\u001b[39;49m\u001b[43mload_local\u001b[49m\u001b[43m(\u001b[49m\u001b[43mindex_path\u001b[49m\u001b[43m,\u001b[49m\u001b[43m \u001b[49m\u001b[43membedding_model\u001b[49m\u001b[43m)\u001b[49m\n\u001b[1;32m     19\u001b[0m     \u001b[38;5;28;01mreturn\u001b[39;00m vector_db, embedding_model\n",
-      "File \u001b[0;32m~/myenv/lib/python3.10/site-packages/langchain_community/vectorstores/faiss.py:1188\u001b[0m, in \u001b[0;36mFAISS.load_local\u001b[0;34m(cls, folder_path, embeddings, index_name, allow_dangerous_deserialization, **kwargs)\u001b[0m\n\u001b[1;32m   1174\u001b[0m \u001b[38;5;250m\u001b[39m\u001b[38;5;124;03m\"\"\"Load FAISS index, docstore, and index_to_docstore_id from disk.\u001b[39;00m\n\u001b[1;32m   1175\u001b[0m \n\u001b[1;32m   1176\u001b[0m \u001b[38;5;124;03mArgs:\u001b[39;00m\n\u001b[0;32m   (...)\u001b[0m\n\u001b[1;32m   1185\u001b[0m \u001b[38;5;124;03m        arbitrary code on your machine.\u001b[39;00m\n\u001b[1;32m   1186\u001b[0m \u001b[38;5;124;03m\"\"\"\u001b[39;00m\n\u001b[1;32m   1187\u001b[0m \u001b[38;5;28;01mif\u001b[39;00m \u001b[38;5;129;01mnot\u001b[39;00m allow_dangerous_deserialization:\n\u001b[0;32m-> 1188\u001b[0m     \u001b[38;5;28;01mraise\u001b[39;00m \u001b[38;5;167;01mValueError\u001b[39;00m(\n\u001b[1;32m   1189\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mThe de-serialization relies loading a pickle file. \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1190\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mPickle files can be modified to deliver a malicious payload that \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1191\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mresults in execution of arbitrary code on your machine.\u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1192\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mYou will need to set `allow_dangerous_deserialization` to `True` to \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1193\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124menable deserialization. If you do this, make sure that you \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1194\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mtrust the source of the data. For example, if you are loading a \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1195\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mfile that you created, and know that no one else has modified the \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1196\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mfile, then this is safe to do. Do not set this to `True` if you are \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1197\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mloading a file from an untrusted source (e.g., some random site on \u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1198\u001b[0m         \u001b[38;5;124m\"\u001b[39m\u001b[38;5;124mthe internet.).\u001b[39m\u001b[38;5;124m\"\u001b[39m\n\u001b[1;32m   1199\u001b[0m     )\n\u001b[1;32m   1200\u001b[0m path \u001b[38;5;241m=\u001b[39m Path(folder_path)\n\u001b[1;32m   1201\u001b[0m \u001b[38;5;66;03m# load index separately since it is not picklable\u001b[39;00m\n",
-      "\u001b[0;31mValueError\u001b[0m: The de-serialization relies loading a pickle file. Pickle files can be modified to deliver a malicious payload that results in execution of arbitrary code on your machine.You will need to set `allow_dangerous_deserialization` to `True` to enable deserialization. If you do this, make sure that you trust the source of the data. For example, if you are loading a file that you created, and know that no one else has modified the file, then this is safe to do. Do not set this to `True` if you are loading a file from an untrusted source (e.g., some random site on the internet.)."
-     ]
-    }
-   ],
-   "source": [
-    "from langchain.chains import LLMChain\n",
-    "from langchain.prompts import PromptTemplate\n",
-    "from langchain.llms import HuggingFaceHub\n",
-    "from langchain.vectorstores import FAISS\n",
-    "from langchain.embeddings import HuggingFaceEmbeddings\n",
-    "import os\n",
-    "\n",
-    "# Set up model\n",
-    "model_name = \"open-mistral-7b\"  # Make sure this is the correct model you're using.\n",
-    "api_key = \"your-api-key-here\"  # Replace with your HuggingFace API key\n",
-    "\n",
-    "# Define the query you want to ask\n",
-    "query = \"What is image classification?\"\n",
-    "\n",
-    "# Load FAISS index and embeddings\n",
-    "def load_faiss_index(index_path='faiss_index', embedding_model=\"sentence-transformers/all-MiniLM-L6-v2\"):\n",
-    "    embedding_model = HuggingFaceEmbeddings(model_name=embedding_model)\n",
-    "    vector_db = FAISS.load_local(index_path, embedding_model)\n",
-    "    return vector_db, embedding_model\n",
-    "\n",
-    "# Load the FAISS index\n",
-    "vector_db, embedding_model = load_faiss_index(index_path=\"faiss_index\")\n",
-    "\n",
-    "# Function to query FAISS database\n",
-    "def query_faiss(vector_db, query, top_k=5):\n",
-    "    print(f\"🔍 Querying FAISS for: '{query}'...\")\n",
-    "    results = vector_db.similarity_search(query, k=top_k)\n",
-    "    return results\n",
-    "\n",
-    "# Get the top 5 results for the query\n",
-    "results = query_faiss(vector_db, query, top_k=5)\n",
-    "\n",
-    "# Show the retrieved documents\n",
-    "print(f\"\\n🔍 Query Results for '{query}':\")\n",
-    "for i, result in enumerate(results, start=1):\n",
-    "    print(f\"\\nResult {i}:\")\n",
-    "    print(f\"Text: {result.page_content}\")\n",
-    "\n",
-    "# Construct a prompt template that includes the retrieved documents as context\n",
-    "prompt_template = \"\"\"\n",
-    "Question: {query}\n",
-    "\n",
-    "Relevant Information:\n",
-    "{retrieved_documents}\n",
-    "\n",
-    "Answer:\n",
-    "\"\"\"\n",
-    "\n",
-    "# Prepare the prompt with the top results from FAISS\n",
-    "retrieved_text = \"\\n\".join([result.page_content for result in results])\n",
-    "prompt = prompt_template.format(query=query, retrieved_documents=retrieved_text)\n",
-    "\n",
-    "# Load the HuggingFace model (Mistral or other)\n",
-    "llm = HuggingFaceHub(repo_id=model_name, api_key=api_key)\n",
-    "\n",
-    "# Create the prompt chain\n",
-    "llm_chain = LLMChain(llm=llm, prompt=prompt_template)\n",
-    "\n",
-    "# Generate the response from the LLM based on the retrieved information\n",
-    "response = llm_chain.run(query=query, retrieved_documents=retrieved_text)\n",
-    "\n",
-    "# Print the response\n",
-    "print(f\"\\n🔑 LLM Response: {response}\")\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": null,
-   "id": "90b236b8-5fb0-4ebb-8054-bcfdda9f721e",
-   "metadata": {},
-   "outputs": [],
-   "source": []
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.10.15"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+# Enhancing Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG)
+
+---
+
+## Overview
+
+This lab demonstrates how to build a **Retrieval-Augmented Generation (RAG)** pipeline to enhance the capabilities of **Large Language Models (LLMs)**. You'll learn how to collect, process, and query external data, then integrate it with an LLM to generate more accurate, context-aware responses.
+
+---
+
+## Objectives
+
+By the end of this lab, you will:
+1. Collect and preprocess data from web sources.
+2. Create a searchable vector database using FAISS.
+3. Query the database to retrieve relevant information.
+4. Enhance an LLM's responses using retrieved data.
+
+---
+
+## Prerequisites
+
+1. Python 3.10 or later installed.
+2. Familiarity with basic Python concepts.
+3. Installed Python libraries:
+   - `requests`
+   - `beautifulsoup4`
+   - `langchain`
+   - `langchain-huggingface`
+   - `faiss-cpu`
+
+Install required libraries using:
+```markdown
+pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu
+Lab Steps
+Step 1: Setting Up the Environment
+Objective: Install required libraries and ensure compatibility.
+
+markdown
+Copy code
+# Install libraries and check Python version
+!pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu --quiet
+
+import sys
+print(f"Python version: {sys.version}")
+Step 2: Data Collection
+Objective: Crawl a website and extract relevant data.
+
+Tools: requests, BeautifulSoup
+
+markdown
+Copy code
+import requests
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
+
+def crawl_website(url, max_links=100):
+    links = []
+    visited = set()
+    try:
+        response = requests.get(url)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        for link in soup.find_all("a", href=True):
+            full_url = urljoin(url, link['href'])
+            if full_url not in visited and len(links) < max_links:
+                visited.add(full_url)
+                links.append(full_url)
+    except Exception as e:
+        print(f"Error: {e}")
+    return links
+
+# Example: Crawl a website
+crawled_links = crawl_website("https://paperswithcode.com/sota", max_links=50)
+print(crawled_links[:5])  # Display the first 5 crawled links
+Step 3: Preprocessing Data
+Objective: Clean the raw HTML content into usable text chunks.
+
+Tools: BeautifulSoup
+
+markdown
+Copy code
+def preprocess_data(links):
+    cleaned_data = []
+    for url in links:
+        try:
+            response = requests.get(url)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, "html.parser")
+            for script_or_style in soup(["script", "style"]):
+                script_or_style.decompose()
+            text = soup.get_text(strip=True)
+            cleaned_data.extend(text.split("\n"))
+        except Exception as e:
+            print(f"Error: {e}")
+    return [chunk for chunk in cleaned_data if len(chunk) > 50]
+
+# Example: Preprocess crawled data
+cleaned_chunks = preprocess_data(crawled_links)
+print(cleaned_chunks[:5])  # Display first 5 cleaned chunks
+Step 4: Generating Embeddings
+Objective: Convert text chunks into vector embeddings.
+
+Tools: langchain-huggingface
+
+markdown
+Copy code
+from langchain_huggingface import HuggingFaceEmbeddings
+
+def generate_embeddings(chunks, model_name="sentence-transformers/all-MiniLM-L6-v2"):
+    embedding_model = HuggingFaceEmbeddings(model_name=model_name)
+    return [embedding_model.embed_query(chunk) for chunk in chunks]
+
+# Generate embeddings
+embeddings = generate_embeddings(cleaned_chunks)
+print(f"Generated {len(embeddings)} embeddings.")
+Step 5: Storing Embeddings in FAISS
+Objective: Store embeddings in a FAISS vector database for efficient retrieval.
+
+Tools: faiss, langchain
+
+markdown
+Copy code
+from langchain.vectorstores import FAISS
+
+def store_embeddings(chunks, embeddings, path="faiss_index"):
+    vector_db = FAISS.from_texts(texts=chunks, embedding=HuggingFaceEmbeddings("sentence-transformers/all-MiniLM-L6-v2"))
+    vector_db.save_local(path)
+    return vector_db
+
+# Store embeddings in FAISS
+vector_db = store_embeddings(cleaned_chunks, embeddings)
+Step 6: Querying the FAISS Database
+Objective: Retrieve the most relevant documents based on a query.
+
+markdown
+Copy code
+def query_database(vector_db, query, top_k=5):
+    return vector_db.similarity_search(query, k=top_k)
+
+# Query FAISS
+query_results = query_database(vector_db, "What is image classification?")
+for i, result in enumerate(query_results, start=1):
+    print(f"Result {i}: {result.page_content}")
+Step 7: Enhancing the LLM
+Objective: Combine the retrieved information with the LLM for enhanced responses.
+
+Tools: langchain, HuggingFaceHub
+
+markdown
+Copy code
+from langchain.llms import HuggingFaceHub
+from langchain.chains import LLMChain
+from langchain.prompts import PromptTemplate
+
+# Load LLM
+llm = HuggingFaceHub(repo_id="mistral-7b", api_key="your_api_key")
+
+# Create prompt template
+prompt_template = PromptTemplate(
+    input_variables=["query", "context"],
+    template="Question: {query}\n\nContext:\n{context}\n\nAnswer:"
+)
+
+# Generate response
+retrieved_text = "\n".join([result.page_content for result in query_results])
+response = llm.generate(prompt_template.format(query="What is image classification?", context=retrieved_text))
+print(response)
+Lab Complete!
+You have successfully built a Retrieval-Augmented Generation (RAG) pipeline to enhance LLM responses.
+
+vbnet
+Copy code
+
+This Markdown format ensures both the step descriptions and the code blocks are fully included in plain text Markdown, making it simple for you to copy and paste into a single Wiki page.
+
+
+
+
+
