@@ -34,3 +34,15 @@ Install required libraries using:
 
 ```bash
 pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu
+
+
+## Step 1: Setting Up the Environment
+
+**Objective:** Install required libraries and ensure compatibility.
+
+```python
+# Install libraries and check Python version
+!pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu --quiet
+
+import sys
+print(f"Python version: {sys.version}")
