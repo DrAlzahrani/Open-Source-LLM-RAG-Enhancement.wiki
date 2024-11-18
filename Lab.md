@@ -35,6 +35,7 @@ Install required libraries using:
 ```bash
 pip install requests beautifulsoup4 langchain langchain-huggingface faiss-cpu
 
+---
 
 ## Step 1: Setting Up the Environment
 
