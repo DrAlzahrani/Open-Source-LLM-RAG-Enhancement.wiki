@@ -14,9 +14,9 @@ Welcome! This guide explains how to improve **Large Language Models (LLMs)** sys
 
 ---
 
-## What is a Model?
+## What is an AI Model?
 
-- **Definition:** A model is a program that learns patterns from data. It’s like a "digital brain" trained to understand specific types of information.
+- **Definition:** An AI model is a program that learns patterns from data. It’s like a "digital brain" trained to understand specific types of information.
 - **How It Works:** You give the model a lot of examples (training data), and it learns to recognize patterns, like predicting the next word in a sentence or classifying images.
 
 ---
