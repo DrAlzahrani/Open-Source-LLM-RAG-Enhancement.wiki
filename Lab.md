@@ -1,6 +1,6 @@
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
-# 🧠 Enhancing Large Language Models (LLMs) Using Retrieval-Augmented Generation (RAG)
+# 🧠 Enhancing Large Language Models (LLMs) Using Retrieval-Augmented Generation (RAG): A Beginner-Friendly Lab
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
