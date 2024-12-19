@@ -1,3 +1,3 @@
 ## Contents
-- [Concepts](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/wiki)
+- [Guide](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/wiki)
 - [Lab](Lab)
