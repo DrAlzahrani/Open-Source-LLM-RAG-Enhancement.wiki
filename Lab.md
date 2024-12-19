@@ -150,7 +150,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 # Library for parsing HTML content
 from bs4 import BeautifulSoup
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -246,7 +246,7 @@ def setup_vector_database(database_path):
         print("Collection does not exist. You'll need to create it later.")
         return False
     return True
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -286,7 +286,7 @@ def create_embedding_model():
     return HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L12-v2"
     )
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -365,7 +365,7 @@ def download_website_content():
             metadata=page.metadata  # Preserve metadata like URL
         ))
     return cleaned_pages
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -403,7 +403,7 @@ def split_into_chunks(documents):
         is_separator_regex=False  # Disable regex-based splitting
     )
     return splitter.split_documents(documents)
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -450,7 +450,7 @@ def create_chatbot_prompt():
         ("human", "<question>{input}</question>\n\n<context>{context}</context>")  # Structure user input and context
     ])
     return prompt
-
+```
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -520,7 +520,7 @@ def initialize_chatbot(api_key):
     # Combine the retriever and prompt into a retrieval chain
     document_chain = create_stuff_documents_chain(model, create_chatbot_prompt())
     return create_retrieval_chain(retriever, document_chain)
-
+```
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 🏁 Step 10: Creating the Main Function
