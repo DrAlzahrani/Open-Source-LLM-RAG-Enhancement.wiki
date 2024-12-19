@@ -92,6 +92,7 @@ To set up and run the chatbot:
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 📦 Step 2: Importing and Explaining Required Libraries
+
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 📚 Why Are Libraries Important?
