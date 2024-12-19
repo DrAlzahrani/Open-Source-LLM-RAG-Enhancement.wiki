@@ -1,4 +1,4 @@
-# Enhancing Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG): A Beginner-Friendly Concepts
+# Enhancing Large Language Models (LLMs) with Retrieval-Augmented Generation (RAG): Beginner-Friendly Concepts
 
 Welcome! This guide explains how to improve **Large Language Models (LLMs)** systems using **Retrieval-Augmented Generation (RAG)**, even if you're new to AI concepts. Let’s break everything down step by step and introduce the key terms first to make this easy to follow.
 
