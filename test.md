@@ -215,5 +215,16 @@ Human: <question>{input}</question>
 
 Create a function to set up all components needed for the chatbot.
 
-\`\`\`python def initialize_chatbot(api_key): model = ChatGroq(model='llama-3.1-70b-versatile', temperature=0.9, api_key=api_key) if setup_vector_database(DATABASE_PATH): vector_store = Milvus(collection_name="IT_support", embedding_function=create_embedding_model(), connection_args={"uri": DATABASE_PATH}) print("Loading existing knowledge base…") else: print("Creating new knowledge base…") documents = download_website_content() chunks = split_into_chunks(documents) vector_store = Milvus.from_documents(documents=chunks, embedding=create_embedding_model(), collection_name="IT_support", connection_args={"uri": DATABASE_PATH}, drop_old=True) retriever = vector_store.as_retriever(search_type="mmr", search_kwargs={"score\_threshold": 1, "k":
-
+```python 
+def initialize_chatbot(api_key):
+    model = ChatGroq(model='llama-3.1-70b-versatile', temperature=0.9, api_key=api_key)
+    if setup_vector_database(DATABASE_PATH):
+        vector_store = Milvus(collection_name="IT_support", embedding_function=create_embedding_model(), connection_args={"uri": DATABASE_PATH})
+        print("Loading existing knowledge base...")
+    else:
+        print("Creating new knowledge base...")
+        documents = download_website_content()
+        chunks = split_into_chunks(documents)
+        vector_store = Milvus.from_documents(documents=chunks, embedding=create_embedding_model(), collection_name="IT_support", connection_args={"uri": DATABASE_PATH}, drop_old=True)
+    retriever = vector_store.as_retriever(search_type="mmr", search_kwargs={"score_threshold": 1, "k": 
+```
