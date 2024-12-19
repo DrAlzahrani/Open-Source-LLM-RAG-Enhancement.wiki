@@ -196,7 +196,7 @@ DATABASE_PATH = "milvus/jupyter_milvus_vector3.db"
 
 # Name of the embedding model we'll use to convert text to vectors
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L12-v2"
-
+```
 
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
