@@ -340,7 +340,6 @@ def clean_webpage_text(html_content):
 
 
 ### Downloading Web Content
-```python
 from langchain_community.document_loaders import RecursiveUrlLoader
 from langchain.schema import Document
 
