@@ -58,7 +58,7 @@ By combining these two powerful tools, we can create systems that are not only i
 
 ### Chatbot Flowchart Diagram
 
-<img src="[chatbot-flowchart.png](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/chatbot-flowchart.png)" alt="Chatbot Flowchart" width="400">
+<img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/chatbot-flowchart.png" alt="Chatbot Flowchart" width="400">
 
 </td>
 </tr>
