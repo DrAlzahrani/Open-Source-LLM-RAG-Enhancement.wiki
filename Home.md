@@ -57,7 +57,7 @@ RAG improves AI systems by addressing the limitations of LLMs:
 3. **Transparency:** Cites the sources of information, making answers more trustworthy.
 
 ---
-<img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/RAG.jpeg" alt="Chatbot Flowchart" width="400">
+<img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/RAG.jpeg" alt="Chatbot Flowchart" width="600">
 
 ## How Does RAG Work? Step-by-Step
 
