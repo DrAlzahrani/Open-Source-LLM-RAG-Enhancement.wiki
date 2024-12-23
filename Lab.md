@@ -1,6 +1,6 @@
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
-# 🧠 Enhancing Large Language Models (LLMs) Using Retrieval-Augmented Generation (RAG): Beginner's Lab
+# 🧠 Enhancing Large Language Models (LLMs) Using Retrieval-Augmented Generation (RAG)
 
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
@@ -34,11 +34,41 @@ By combining these two powerful tools, we can create systems that are not only i
 - A working Jupyter Notebook environment 📒  
 - Curiosity to learn something new! 🌟
 
+---
 
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+### Table of Contents
+
+1. [🧠 Step 1: Introduction and Prerequisites](#1)  
+2. [📦 Step 2: Importing and Explaining Required Libraries](#2)  
+3. [🔧 Step 3: Constants and Initial Setup](#3)  
+4. [🗄️ Step 4: Setting Up the Vector Database](#4)  
+5. [🔢 Step 5: Setting Up the Embedding Model](#5)  
+6. [🧹 Step 6: Cleaning and Processing Web Content](#6)  
+7. [✂️ Step 7: Splitting Text into Chunks](#7)  
+8. [💬 Step 8: Creating Chatbot Prompts](#8)  
+9. [🤖 Step 9: Initializing the Chatbot](#9)  
+10. [🏁 Step 10: Creating the Main Function](#10)  
+
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+
+### Chatbot Flowchart Diagram
+
+<img src="chatbot-flowchart.png" alt="Chatbot Flowchart" width="400">
+
+</td>
+</tr>
+</table>
+
+
+<a id="1"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
-# 🧠 Step 1: Introduction and Prerequisites
-
+## 🧠 Step 1: Introduction and Prerequisites
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 
@@ -89,10 +119,10 @@ To set up and run the chatbot:
    bash docker_image_setup.sh
 
 
+<a id="2"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 📦 Step 2: Importing and Explaining Required Libraries
-
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 📚 Why Are Libraries Important?
@@ -129,6 +159,7 @@ Below is a list of the libraries used in this project, along with their purposes
 
 Here’s how you import these libraries in the code:
 
+
 ```python
 # Import all required libraries for the chatbot
 
@@ -152,8 +183,8 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from bs4 import BeautifulSoup
 ```
 
+<a id="3"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
-
 
 ## 🔧 Step 3: Constants and Initial Setup
 
@@ -187,6 +218,7 @@ Here are the key constants defined in this project:
 
 Here’s the code defining these constants:
 
+
 ```python
 # URL of the website we'll use as our knowledge base
 WEBSITE_URL = 'https://www.csusb.edu/its'
@@ -198,7 +230,7 @@ DATABASE_PATH = "milvus/jupyter_milvus_vector3.db"
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L12-v2"
 ```
 
-
+<a id="4"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 
@@ -227,6 +259,7 @@ A **vector database** is a specialized database designed to store and retrieve d
 
 Here’s how the database setup is implemented:
 
+
 ```python
 from pymilvus import connections, utility
 
@@ -248,6 +281,7 @@ def setup_vector_database(database_path):
     return True
 ```
 
+<a id="5"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 🔢 Step 5: Setting Up the Embedding Model
@@ -277,6 +311,7 @@ This model is lightweight and efficient, making it ideal for chatbot application
 
 Here’s how the embedding model setup is implemented:
 
+
 ```python
 from langchain_huggingface import HuggingFaceEmbeddings
 
@@ -288,6 +323,7 @@ def create_embedding_model():
     )
 ```
 
+<a id="6"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 🧹 Step 6: Cleaning and Processing Web Content
@@ -319,6 +355,8 @@ When working with data from the web, raw HTML content often contains unnecessary
 ## 📋 Code Snippets for Cleaning and Processing
 
 ### Cleaning HTML Content
+
+
 ```python
 from bs4 import BeautifulSoup
 
@@ -337,9 +375,12 @@ def clean_webpage_text(html_content):
     # Clean and format lines
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return '\n'.join(lines)
-
+```
 
 ### Downloading Web Content
+
+
+```python
 from langchain_community.document_loaders import RecursiveUrlLoader
 from langchain.schema import Document
 
@@ -366,6 +407,7 @@ def download_website_content():
     return cleaned_pages
 ```
 
+<a id="7"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## ✂️ Step 7: Splitting Text into Chunks
@@ -391,6 +433,7 @@ Large text documents can be challenging to process and embed efficiently. Splitt
 
 ## 📋 Code Snippet: Splitting Text into Chunks
 
+
 ```python
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -404,6 +447,7 @@ def split_into_chunks(documents):
     return splitter.split_documents(documents)
 ```
 
+<a id="8"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 💬 Step 8: Creating Chatbot Prompts
@@ -429,6 +473,7 @@ A **prompt** defines how the chatbot interacts with users and generates response
 
 ## 📋 Code Snippet: Defining the Chatbot Prompt
 
+
 ```python
 from langchain_core.prompts import ChatPromptTemplate
 
@@ -451,6 +496,7 @@ def create_chatbot_prompt():
     return prompt
 ```
 
+<a id="9"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 🤖 Step 9: Initializing the Chatbot
@@ -475,6 +521,7 @@ Initialization combines all the components we've built so far—vector database,
 ---
 
 ## 📋 Code Snippet: Initializing the Chatbot
+
 
 ```python
 from langchain_groq.chat_models import ChatGroq
@@ -520,6 +567,8 @@ def initialize_chatbot(api_key):
     document_chain = create_stuff_documents_chain(model, create_chatbot_prompt())
     return create_retrieval_chain(retriever, document_chain)
 ```
+
+<a id="10"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 ## 🏁 Step 10: Creating the Main Function
@@ -545,14 +594,79 @@ The **main function** ties all components together and serves as the user interf
 
 ## 📋 Code Snippet: The Main Function
 
+
+
 ```python
+def format_sources(context_documents):
+    """Formats source URLs from retrieved documents"""
+    # Initialize empty list for storing sources and their scores
+    sources = []
+    
+    # Process each document in the context
+    for i, doc in enumerate(context_documents):
+        try:
+            # Get the source URL from document metadata
+            url = doc.metadata["source"]
+            # Check if we already have this URL
+            if url not in [s['url'] for s in sources]:
+                # Add the URL and calculate its relevance score
+                sources.append({
+                    # The source URL
+                    'url': url,
+                    # Score based on position (earlier is better)
+                    'relevance_score': 1 / (i + 1)
+                })
+        except (IndexError, KeyError):
+            # Skip if we can't get the URL
+            continue
+    
+    # Sort sources by relevance score (highest first)
+    sources.sort(key=lambda x: x['relevance_score'], reverse=True)
+    
+    # Format sources as a numbered list
+    source_list = "\n\nSources:\n" + "\n".join([
+        f"{i+1}. {source['url']}" 
+        for i, source in enumerate(sources[:4])  # Limit to top 4 sources
+    ])
+    
+    # Return the formatted source list
+    return source_list
+
+def answer_question(chain, question):
+    """Generates an answer to a user's question"""
+    try:
+        # Get response from the retrieval chain
+        response = chain.invoke({"input": question})
+        
+        # Get the clean answer text
+        answer = response["answer"].strip()
+        
+        # Check if the response contains "no information" message
+        if "I don't have enough information to answer this question." in answer or \
+           "You didn't ask a question." in answer or \
+           "Hello" in answer or \
+           "It appears that the question" in answer or \
+           "Hello, it seems like you're looking for something related to the information provided in the context" in answer:
+            return answer
+        # For all other answers, add sources and return
+        return answer + format_sources(response["context"])
+        
+    except Exception as e:
+        # Check if it's a 503 Service Unavailable error
+        if "503" in str(e) and "Service Unavailable" in str(e):
+            return "I apologize, but the server is currently unavailable. This is a temporary issue. Please wait a few moments and try your question again."
+        # Handle other potential errors
+        else:
+            return f"I encountered an error while processing your question. Error details: {str(e)}"
+            
 def main():
     """Main program loop"""
     print(f"Welcome to the CSUSB ITS Support Chatbot!\nThis bot answers questions about: {WEBSITE_URL}")
     
     try:
         # Get API key from user
-        api_key = get_api_key()
+        # Prompt the user for their API key and return their input
+        api_key = input("Please enter your Groq API key: ")
         
         # Initialize the chatbot
         chain = initialize_chatbot(api_key)
@@ -579,5 +693,58 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+    Welcome to the CSUSB ITS Support Chatbot!
+    This bot answers questions about: https://www.csusb.edu/its
+
+
+    Please enter your Groq API key:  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
+
+
+    Loading existing knowledge base...
+
+
+    
+    Enter your question (or 'exit' to quit):  Name
+
+
+    
+    Response: The names mentioned in the context are:
+    
+    1. Perry Barker
+    2. Michael Casadonte
+    3. Joel Fite
+    4. Ashleea Holloway
+    5. Samuel Jacuinde
+    6. Tracy Luu
+    7. Blaise Morita
+    8. Claudia Tristan
+    9. David Vasilia
+    10. Brianna Wagner
+    11. John Q. Analyst 
+    12. Not a Spammer (likely a pseudonym)
+    13. JA (likely John Q. Analyst)
+    
+    Sources:
+    1. https://www.csusb.edu/its/support/digital-transformation
+    2. https://www.csusb.edu/its/security/reporting/abuse-email-report-template
+    3. https://www.csusb.edu/its/security/reporting/security-email-report-template
+
+
+    
+    Enter your question (or 'exit' to quit):  who
+
+
+    
+    Response: It seems like you're asking "who" but it's unclear what you're referring to. Could you please clarify or provide more context to your question? Are you asking about the team members, the people involved in the chatbot project, or something else?
+    
+    Sources:
+    1. https://www.csusb.edu/its/support/digital-transformation
+    2. https://www.csusb.edu/its/security/reporting/abuse-email-report-template
+    3. https://www.csusb.edu/its/support/digital-transformation/chatbot
+
+
+
+```python
 
 ```
