@@ -89,14 +89,7 @@ In this tutorial, we will create a **chatbot** that intelligently answers questi
 
 ## 🛠️ Prerequisites
 
-No need to install libraries or configure your environment manually! Everything is handled by the provided Docker script. Here's all you need:
-
-1. **Docker Installed**:  
-   - Ensure Docker is installed. If not, download it from [Docker's official website](https://www.docker.com/).  
-2. **Docker Port Availability**:  
-   - Ensure port `8888` is free. The script will automatically clean up this port if it's in use.  
-3. **Groq API Key**:  
-   - Obtain an API key to access Groq’s language model. Register [here](https://groq.com/).
+No need to install libraries or configure your environment manually! Everything is handled by the provided Docker Docker container. Follow the instructions in the [GitHub Repository](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement) to set up and run the Docker container.
 
 ---
 
