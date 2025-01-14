@@ -66,7 +66,7 @@ Here’s how RAG makes LLMs better:
 ---
 <img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/RAG.jpeg" alt="Chatbot Flowchart" width="600">
 
-*Image Credit: aws.com*
+*Image Credit: amazon.com*
 
 ## 🛠️ **What You Need to Build a RAG System**
 
