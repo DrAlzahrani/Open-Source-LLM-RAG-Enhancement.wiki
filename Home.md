@@ -66,7 +66,7 @@ Here’s how RAG makes LLMs better:
 ---
 <img src="https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement/blob/main/RAG.jpeg" alt="Chatbot Flowchart" width="600">
 
-![Retrieval-Augmented Generation Diagram]()
+![Retrieval-Augmented Generation Diagram]
 
 *Image Credit: [aws.amazon.com](https://aws.amazon.com/what-is/retrieval-augmented-generation/)*
 
