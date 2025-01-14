@@ -133,3 +133,9 @@ RAG combines the smarts of LLMs with the power of real-time information. It make
 RAG is like giving your AI system a superpower! 🦸 Whether you're building chatbots, managing knowledge bases, or answering complex questions, RAG helps create smarter, more reliable AI solutions. Ready to give it a try? Let’s start building! 🚀  
 
 ---
+
+## 💡 **We Value Your Feedback!**  
+🌟 **Please take a short, anonymous survey to help us improve:**  
+👉 [🌐 **Take the Survey!**](https://docs.google.com/forms/d/e/1FAIpQLSfqeLnsngdrQrYcXHORZlY4Ty2TG2bjlb5ngf_fvVyeBZW15g/viewform)  
+
+📋 **Your input makes a difference and helps us create even better content!** 🙌  
