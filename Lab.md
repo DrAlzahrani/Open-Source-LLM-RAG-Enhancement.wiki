@@ -91,6 +91,7 @@ In this tutorial, we will create a **chatbot** that intelligently answers questi
 
 No need to install libraries or configure your environment manually! Everything is handled by the provided Docker container. Follow the 7-step instructions in the [GitHub Repository](https://github.com/DrAlzahrani/Open-Source-LLM-RAG-Enhancement) to set up and run the Docker container.
 The setup will also create a Jupyter Notebook that duplicates all the content in this guide but enables you to run code cell-by-cell without any typing.
+
 ---
 
 ## 🔗 How It Works
